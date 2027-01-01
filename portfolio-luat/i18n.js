@@ -17,12 +17,10 @@ const L = (vi, en) => (lang === 'en' ? en : vi);
     vi: element.getAttribute('aria-label'),
     en: element.dataset.enLabel,
   }));
-  const viTitle = document.title;
 
   function apply(next) {
     lang = next;
     document.documentElement.lang = lang;
-    document.title = L(viTitle, "Nguyễn Thanh Cẩm Tiên (Su)'s law corner");
     for (const { element, vi, en } of texts) element.innerHTML = L(vi, en);
     for (const { element, vi, en } of labels) element.setAttribute('aria-label', L(vi, en));
     for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.lang === lang);
