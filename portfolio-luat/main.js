@@ -14,17 +14,26 @@ const SOCIALS = {
   linkedin: '',
 };
 
-const CAT_LINES = ['Meo!', 'Su ơi, đói!', 'Phản đối!', 'Xin toà cho ngủ thêm.', 'Grừ grừ...', 'Cho em xin miếng cá.'];
-const HINT = 'Em giấu 5 dấu chân đó!';
+const CAT_LINES = [
+  'Em là Khoai nè!',
+  'Khoai chào bạn nha!',
+  'Su ơi, Khoai đói!',
+  'Khoai phản đối!',
+  'Cho Khoai ngủ thêm xíu.',
+  'Khoai xin miếng cá.',
+  'Grừ grừ...',
+];
+const HINT = 'Khoai giấu 5 dấu chân đó!';
+const PET_LINES = ['Em là Khoai nè!', 'Khoai thích lắm!', 'Vuốt Khoai nữa đi!', 'Grừ grừ...'];
 
 /* ---------- Đồ vật lặp lại: cờ, sách, nhãn ---------- */
 
 // Cờ vải treo dọc theo sợi dây, mỗi lá một hoạ tiết
 const PATTERNS = {
   heart: '<path d="M0 24c-13-9-11-19-5-19 3 0 4.500 2.300 5 4 .5-1.700 2-4 5-4 6 0 8 10-5 19z" fill="#fff7f8"/>',
-  dots: '<g fill="#eaa0b4"><circle cx="-9" cy="9" r="2.400"/><circle cx="0" cy="9" r="2.400"/><circle cx="9" cy="9" r="2.400"/><circle cx="-4.500" cy="17" r="2.400"/><circle cx="4.500" cy="17" r="2.400"/><circle cx="0" cy="25" r="2.400"/></g>',
+  dots: '<g fill="#efb9c7"><circle cx="-9" cy="9" r="2.400"/><circle cx="0" cy="9" r="2.400"/><circle cx="9" cy="9" r="2.400"/><circle cx="-4.500" cy="17" r="2.400"/><circle cx="4.500" cy="17" r="2.400"/><circle cx="0" cy="25" r="2.400"/></g>',
   flower:
-    '<g fill="#fff7f8"><circle cx="0" cy="8" r="4"/><circle cx="5.700" cy="12" r="4"/><circle cx="3.500" cy="18.500" r="4"/><circle cx="-3.500" cy="18.500" r="4"/><circle cx="-5.700" cy="12" r="4"/></g><circle cx="0" cy="13.500" r="3" fill="#e58aa5"/>',
+    '<g fill="#fff7f8"><circle cx="0" cy="8" r="4"/><circle cx="5.700" cy="12" r="4"/><circle cx="3.500" cy="18.500" r="4"/><circle cx="-3.500" cy="18.500" r="4"/><circle cx="-5.700" cy="12" r="4"/></g><circle cx="0" cy="13.500" r="3" fill="#ebacbd"/>',
 };
 const onRope = (t) => ({
   x: (1 - t) ** 2 * 690 + 2 * t * (1 - t) * 826 + t * t * 956,
@@ -32,11 +41,11 @@ const onRope = (t) => ({
   tilt: (Math.atan2((1 - t) * 98 - t * 78, (1 - t) * 136 + t * 130) * 180) / Math.PI,
 });
 $('#flags').innerHTML = [
-  [0.17, '#e48ba5', 'heart'],
+  [0.17, '#ebabbc', 'heart'],
   [0.34, '#fff7f8', 'dots'],
   [0.51, '#f8d9a0', 'flower'],
   [0.68, '#fff7f8', 'dots'],
-  [0.85, '#e48ba5', 'heart'],
+  [0.85, '#ebabbc', 'heart'],
 ]
   .map(([t, fill, pattern], i) => {
     const { x, y, tilt } = onRope(t);
@@ -45,28 +54,43 @@ $('#flags').innerHTML = [
       <g transform="translate(${x} ${y}) rotate(${tilt * 0.6})">
         <g class="flag" style="animation-delay:${-0.55 * i}s">
           <path d="M-17 2C-6 5 6 5 17 2C13 17 7 29 0 38C-7 29-13 17-17 2z" fill="${fill}" stroke="${fill}" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M-15 3C-11 17-6 27 0 35C6 27 11 17 15 3" fill="none" stroke="#b9647f" stroke-width="1.300" stroke-dasharray="3 3" stroke-linecap="round" opacity=".55"/>
+          <path d="M-15 3C-11 17-6 27 0 35C6 27 11 17 15 3" fill="none" stroke="#c5869a" stroke-width="1.300" stroke-dasharray="3 3" stroke-linecap="round" opacity=".55"/>
           ${PATTERNS[pattern]}
         </g>
       </g>
-      ${i < 4 ? `<circle cx="${bead.x}" cy="${bead.y + 2}" r="5.500" fill="#fbe3ea" stroke="#e7a9ba" stroke-width="1.300"/>` : ''}`;
+      ${i < 4 ? `<circle cx="${bead.x}" cy="${bead.y + 2}" r="5.500" fill="#fbe3ea" stroke="#edc2cd" stroke-width="1.300"/>` : ''}`;
   })
   .join('');
 
+const ORNAMENTS = {
+  star: '<path d="M0-11L3-3.500 11-3 5 2.500 7 10.500 0 6-7 10.500-5 2.500-11-3-3-3.500z"/>',
+  heart: '<path d="M0 10C-15-1-13-11-6-11c3.500 0 5 2.500 6 4.500 1-2 2.500-4.500 6-4.500 7 0 9 10-6 21z"/>',
+  scales:
+    '<path d="M0-11V9M-6 10H6M-11-7H11M-11-7l-4 9h8zM11-7l-4 9h8z" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+  flower:
+    '<circle cy="-6.500" r="4.200"/><circle cx="6.200" cy="-2" r="4.200"/><circle cx="3.800" cy="5.300" r="4.200"/><circle cx="-3.800" cy="5.300" r="4.200"/><circle cx="-6.200" cy="-2" r="4.200"/>',
+};
 $('#bk').innerHTML = [
-  [118, 210, 54, '#8c3a58', '#fff6f8', 'Hiến pháp'],
-  [174, 240, 58, '#bd4c73', '#fff6f8', 'Dân sự'],
-  [234, 222, 50, '#fff6f8', '#552a3b', 'Hình sự'],
-  [286, 250, 60, '#fbe0a8', '#552a3b', 'Lao động'],
+  [118, 210, 54, '#c49bac', '#fff3dc', 'star', 'Hiến pháp'],
+  [174, 240, 58, '#e6adbd', '#fff8f3', 'heart', 'Dân sự'],
+  [234, 222, 50, '#f8e6ea', '#d99aad', 'scales', 'Hình sự'],
+  [286, 250, 60, '#f6dfb2', '#c99a6b', 'flower', 'Lao động'],
 ]
-  .map(
-    ([x, height, width, fill, ink, title]) => `
+  .map(([x, height, width, fill, trim, ornament, title]) => {
+    const top = 720 - height;
+    const middle = x + width / 2;
+    const body = `M${x} 716V${top + 9}Q${x} ${top + 1} ${x + 8} ${top}Q${middle} ${top - 5} ${x + width - 8} ${top}Q${x + width} ${top + 1} ${x + width} ${top + 9}V716Q${x + width} 720 ${x + width - 4} 720H${x + 4}Q${x} 720 ${x} 716z`;
+    const band = (y) => `M${x + 1} ${y}Q${middle} ${y + 4} ${x + width - 1} ${y}`;
+    return `
   <g class="b">
-    <rect x="${x}" y="${720 - height}" width="${width}" height="${height}" rx="6" fill="${fill}"/>
-    <rect x="${x}" y="${738 - height}" width="${width}" height="6" fill="${ink}" opacity=".5"/>
-    <text transform="translate(${x + width / 2 + 8} 700) rotate(-90)" fill="${ink}" font-size="23">${title}</text>
-  </g>`,
-  )
+    <path d="${body}" fill="${fill}"/>
+    <path d="${band(top + 15)}M${x + 1} ${top + 21}Q${middle} ${top + 25} ${x + width - 1} ${top + 21}${band(708)}${band(702)}" fill="none" stroke="${trim}" stroke-width="2.400"/>
+    <g transform="translate(${middle} ${top + 46})" fill="${trim}" stroke="${trim}" stroke-width="0">${ORNAMENTS[ornament]}</g>
+    <rect x="${middle - 16}" y="${top + 68}" width="32" height="${height - 94}" rx="9" fill="#fffaf5" stroke="${trim}" stroke-width="1.600"/>
+    <text transform="translate(${middle + 7} ${(top + 68 + 694) / 2}) rotate(-90)" text-anchor="middle" fill="#5f3a48" font-size="${height < 215 ? 20 : 21}">${title}</text>
+    <path d="${body}" fill="url(#spine)" pointer-events="none"/>
+  </g>`;
+  })
   .join('');
 
 for (const tag of document.querySelectorAll('.tag')) {
@@ -82,6 +106,7 @@ for (const tag of document.querySelectorAll('.tag')) {
 
 let sleepTimer, happyTimer, sayTimer;
 let petted = 0;
+let pets = 0;
 let lastPoint = null;
 let lastLine = -1;
 let meows = 0;
@@ -113,20 +138,24 @@ function beHappy(x, y) {
 
   const heart = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   heart.setAttribute('transform', `translate(${x} ${y})`);
-  heart.innerHTML = '<path class="heart" d="M0 14c-22-15-18-32-8-32 5 0 7 4 8 7 1-3 3-7 8-7 10 0 14 17-8 32z" fill="#dc6c90"/>';
+  heart.innerHTML = '<path class="heart" d="M0 14c-22-15-18-32-8-32 5 0 7 4 8 7 1-3 3-7 8-7 10 0 14 17-8 32z" fill="#df90a7"/>';
   $('#hearts').append(heart);
   setTimeout(() => heart.remove(), 1300);
 }
 
 function meow() {
-  let next;
-  do next = Math.floor(Math.random() * CAT_LINES.length);
-  while (next === lastLine);
+  // Lần đầu tự giới thiệu, lần hai mách trò tìm dấu chân, sau đó nói ngẫu nhiên
+  meows++;
+  let next = 0;
+  if (meows > 1) {
+    do next = 1 + Math.floor(Math.random() * (CAT_LINES.length - 1));
+    while (next === lastLine);
+  }
   lastLine = next;
   beHappy(CAT_HEAD.x, CAT_HEAD.y - 60);
   cat.classList.add('meow');
   setTimeout(() => cat.classList.remove('meow'), 600);
-  say(++meows === 2 ? HINT : CAT_LINES[next]);
+  say(meows === 2 ? HINT : CAT_LINES[next]);
 }
 
 function watch(point) {
@@ -157,6 +186,7 @@ addEventListener('pointermove', (event) => {
     if (petted > 170) {
       petted = 0;
       beHappy(point.x, point.y - 20);
+      if (pets++ % 3 === 0) say(PET_LINES[((pets - 1) / 3) % PET_LINES.length]);
     }
   }
   lastPoint = point;
@@ -179,7 +209,7 @@ function activate(item) {
   item.classList.add('knock');
   setTimeout(() => {
     wake();
-    say('Giật cả mình!');
+    say('Khoai giật cả mình!');
   }, 180);
   setTimeout(() => openPanel(item.dataset.k, item), 900);
 }
