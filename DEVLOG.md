@@ -1,0 +1,3 @@
+# DEVLOG
+
+- 2027-01-01: Khởi tạo project từ `base-project-require-skills` @ `f7fbfd2`. Copy `playwright-e2e`, `self-review`, `vietnamese-writing`; thêm `design-taste-frontend` từ `gpaul1999/taste-skill` @ `06d6028`. Khai báo Playwright MCP 0.0.77 trong `.mcp.json`. Chưa cài 7 skill mattpocock và `secure-coding` vì chưa có fork `gpaul1999/skills`, `gpaul1999/secure-coding-skill`.
