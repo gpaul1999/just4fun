@@ -1,0 +1,629 @@
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-400-vietnamese.woff2) format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323,
+    U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-400-latin.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-600-vietnamese.woff2) format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323,
+    U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-600-latin.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Mali';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/mali-600-vietnamese.woff2) format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323,
+    U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Mali';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/mali-600-latin.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Mali';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/mali-700-vietnamese.woff2) format('woff2');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323,
+    U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Mali';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/mali-700-latin.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --w: min(100vw, 168dvh);
+  --wall: #f8c9d5;
+  --ink: #5a1230;
+  --desk: #e9799a;
+  --edge: #f4a3b9;
+  --sky: #ffe3b8;
+  --hill: #f4a3b9;
+  --curtain: #ef8fac;
+  --ease: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+body.night {
+  --wall: #6a2f55;
+  --ink: #ffe3ea;
+  --desk: #8c3c66;
+  --edge: #ad5680;
+  --sky: #2f2150;
+  --hill: #573364;
+  --curtain: #a84874;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  background: var(--wall);
+  color: var(--ink);
+  overflow: hidden;
+  font:
+    400 1rem/1.55 'Be Vietnam Pro',
+    sans-serif;
+  transition:
+    background-color 0.8s,
+    color 0.8s;
+}
+header {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: calc(50vw - var(--w) / 2 + var(--w) * 0.067);
+  top: max(1.5rem, calc(100dvh - var(--w) * 0.567));
+}
+h1 {
+  font:
+    700 calc(var(--w) * 0.051)/1.1 Mali,
+    cursive;
+}
+header p {
+  font-size: max(1rem, calc(var(--w) * 0.0145));
+  margin-top: 0.7em;
+}
+.scroll {
+  position: absolute;
+  inset: 0;
+}
+#scene {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  aspect-ratio: 1.6;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#scene text {
+  font-family: Mali, cursive;
+  font-weight: 600;
+}
+.v {
+  transition: fill 0.8s;
+}
+.hot {
+  cursor: pointer;
+  outline: none;
+}
+.hot .lift {
+  transition: transform 0.35s var(--ease);
+}
+.hot:focus-visible .tag rect {
+  stroke: #c9285f;
+  stroke-width: 4;
+}
+.tag {
+  transition: transform 0.35s var(--ease);
+}
+.tag rect {
+  fill: #fffafb;
+}
+.tag path {
+  fill: #fffafb;
+}
+.tag text {
+  fill: #5a1230;
+  font-size: 20px;
+  text-anchor: middle;
+}
+.hot:hover .tag,
+.hot:focus-visible .tag {
+  transform: translateY(-7px);
+}
+#books .b {
+  transition: transform 0.4s var(--ease);
+}
+#books:hover .b:nth-child(1) {
+  transform: translateY(-10px) rotate(-1deg);
+}
+#books:hover .b:nth-child(2) {
+  transform: translateY(-26px);
+  transition-delay: 0.05s;
+}
+#books:hover .b:nth-child(3) {
+  transform: translateY(-12px);
+  transition-delay: 0.1s;
+}
+#books:hover .b:nth-child(4) {
+  transform: translateY(-20px);
+  transition-delay: 0.15s;
+}
+#hammer {
+  transform-origin: 210px 0;
+  transition: transform 0.3s var(--ease);
+}
+#gavel:hover #hammer {
+  transform: rotate(9deg);
+}
+#gavel.knock #hammer {
+  animation: knock 0.75s;
+}
+#gavel .ring {
+  opacity: 0;
+  transform-origin: 500px 690px;
+}
+#gavel.knock .ring {
+  animation: ring 0.5s 0.17s;
+}
+#gavel.knock .ring + .ring {
+  animation-delay: 0.5s;
+}
+@keyframes knock {
+  0% {
+    transform: rotate(0);
+  }
+  14% {
+    transform: rotate(26deg);
+  }
+  26% {
+    transform: rotate(-2deg);
+  }
+  46% {
+    transform: rotate(20deg);
+  }
+  62% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+#laptop .ln {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+#laptop:hover .ln {
+  animation: type 0.5s both cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+#laptop .ln:nth-of-type(2) {
+  animation-delay: 0.25s !important;
+}
+#laptop .ln:nth-of-type(3) {
+  animation-delay: 0.5s !important;
+}
+#laptop .ln:nth-of-type(4) {
+  animation-delay: 0.75s !important;
+}
+@keyframes type {
+  from {
+    transform: scaleX(0);
+  }
+}
+.steam path {
+  fill: none;
+  stroke: #fffafb;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: steam 3.4s infinite;
+}
+.steam path + path {
+  animation-delay: 1.5s;
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  40% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+.flag {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sway 3.2s ease-in-out infinite alternate;
+}
+.flag:nth-of-type(even) {
+  animation-delay: -1.6s;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.cur {
+  transition: fill 0.8s;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: cur 6s ease-in-out infinite alternate;
+}
+@keyframes cur {
+  from {
+    transform: skewX(-1.2deg);
+  }
+  to {
+    transform: skewX(1.6deg);
+  }
+}
+#sun,
+#moon {
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#moon {
+  transform: translateY(260px);
+}
+.night #moon {
+  transform: none;
+}
+.night #sun {
+  transform: translateY(260px);
+}
+#stars {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.night #stars {
+  opacity: 1;
+}
+/* mèo */
+#cat .body {
+  transform-origin: 0 82px;
+  animation: breath 3.4s ease-in-out infinite;
+}
+@keyframes breath {
+  50% {
+    transform: scale(1.012, 1.035);
+  }
+}
+#tail {
+  transform-origin: 78px 70px;
+  animation: tail 2.6s ease-in-out infinite alternate;
+}
+@keyframes tail {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+.asleep #tail {
+  animation-duration: 5s;
+}
+.happy #tail {
+  animation-duration: 0.7s;
+}
+#head {
+  transition: transform 0.35s ease-out;
+}
+.asleep #head {
+  transform: translateY(9px) rotate(-3deg) !important;
+}
+.ear {
+  animation: ear 5.5s infinite;
+}
+.ear.r {
+  animation-delay: -2.3s;
+}
+@keyframes ear {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  94% {
+    transform: rotate(-9deg);
+  }
+  96% {
+    transform: rotate(5deg);
+  }
+  98% {
+    transform: rotate(-6deg);
+  }
+}
+#look {
+  transition: transform 0.14s ease-out;
+}
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.3s infinite;
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+#sleepE,
+#happyE {
+  display: none;
+}
+.asleep #look,
+.happy #look {
+  display: none;
+}
+.asleep #sleepE {
+  display: inline;
+}
+.happy #happyE {
+  display: inline;
+}
+.happy #sleepE {
+  display: none;
+}
+.cheek {
+  transition: opacity 0.3s;
+  opacity: 0.75;
+}
+.happy .cheek {
+  opacity: 1;
+}
+#paw {
+  transform-origin: -22px 78px;
+  transition: transform 0.25s var(--ease);
+}
+#cat.meow #paw {
+  transform: translate(-4px, -30px) rotate(-14deg);
+}
+#zz {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.asleep #zz {
+  opacity: 1;
+}
+#zz text {
+  fill: var(--ink);
+  opacity: 0;
+  animation: zz 3.6s infinite;
+}
+#zz text + text {
+  animation-delay: 1.2s;
+}
+#zz text + text + text {
+  animation-delay: 2.4s;
+}
+@keyframes zz {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(26px, -50px);
+  }
+}
+.heart {
+  pointer-events: none;
+  animation: heart 1.3s forwards;
+}
+@keyframes heart {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-95px) scale(0.9);
+  }
+}
+.say {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: 0.25s var(--ease);
+  pointer-events: none;
+}
+.say.on {
+  opacity: 1;
+  transform: none;
+}
+/* con trỏ mèo */
+#cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  display: none;
+}
+#cursor svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 4px 4px;
+  transition: transform 0.2s var(--ease);
+}
+#cursor.down svg {
+  transform: scale(0.8) rotate(-10deg);
+}
+#cursor .hp {
+  display: none;
+}
+#cursor.hot .hp {
+  display: inline;
+}
+#cursor.hot .op {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.cat,
+  body.cat * {
+    cursor: none !important;
+  }
+  body.cat #cursor.in {
+    display: block;
+  }
+}
+/* thẻ nội dung */
+#card {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: min(27rem, calc(100vw - 2rem));
+  background: #fffafb;
+  color: #5a1230;
+  border-radius: 22px;
+  padding: 2rem;
+  transform: translate(-50%, -40%) rotate(1.5deg) scale(0.92);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.35s var(--ease);
+  box-shadow: 0 30px 70px -20px rgba(90, 18, 48, 0.6);
+}
+#card.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) rotate(-1deg);
+}
+#card h2 {
+  font:
+    700 1.9rem/1.2 Mali,
+    cursive;
+  margin-bottom: 0.6rem;
+}
+#card button {
+  margin-top: 1.4rem;
+  font:
+    600 1rem 'Be Vietnam Pro',
+    sans-serif;
+  color: #fff6f8;
+  background: #bd2c60;
+  border: 0;
+  border-radius: 99px;
+  padding: 0.8rem 1.5rem;
+}
+button:focus-visible {
+  outline: 3px solid #5a1230;
+  outline-offset: 3px;
+}
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --w: calc(70dvh * 1.6);
+  }
+  header {
+    left: 1.25rem;
+    right: 1.25rem;
+    top: 1.75rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 10.5vw, 4rem);
+  }
+  header p {
+    font-size: 1rem;
+  }
+  .scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  #scene {
+    left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .steam path {
+    opacity: 0.6;
+  }
+}
