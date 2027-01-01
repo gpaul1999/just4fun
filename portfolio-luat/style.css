@@ -594,48 +594,6 @@ nav svg {
     display: block;
   }
 }
-/* thẻ nội dung */
-#card {
-  position: fixed;
-  z-index: 3;
-  left: 50%;
-  top: 50%;
-  width: min(27rem, calc(100vw - 2rem));
-  background: #fffafb;
-  color: #5a1230;
-  border-radius: 22px;
-  padding: 2rem;
-  transform: translate(-50%, -40%) rotate(1.5deg) scale(0.92);
-  opacity: 0;
-  visibility: hidden;
-  transition: 0.35s var(--ease);
-  box-shadow: 0 30px 70px -20px rgba(90, 18, 48, 0.6);
-}
-#card.on {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, -50%) rotate(-1deg);
-}
-#card p {
-  white-space: pre-line;
-}
-#card h2 {
-  font:
-    700 1.9rem/1.2 Mali,
-    cursive;
-  margin-bottom: 0.6rem;
-}
-#card button {
-  margin-top: 1.4rem;
-  font:
-    600 1rem 'Be Vietnam Pro',
-    sans-serif;
-  color: #fff6f8;
-  background: #bd2c60;
-  border: 0;
-  border-radius: 99px;
-  padding: 0.8rem 1.5rem;
-}
 button:focus-visible {
   outline: 3px solid #5a1230;
   outline-offset: 3px;

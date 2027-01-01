@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Nguyễn Thanh Cẩm Tiên (Su), góc học luật</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="extras.css" />
   </head>
   <body class="cat">
     <header>
@@ -74,6 +75,22 @@
           <path class="cur" d="M1350 70c30 110 26 226-6 324-34-90-60-200-60-324z" style="fill: var(--curtain)" />
           <rect x="970" y="56" width="410" height="16" rx="8" fill="#a3305c" />
         </g>
+        <g class="print" transform="translate(1012 236) rotate(-14)" tabindex="0" role="button" aria-label="Dấu chân mèo">
+          <circle r="30" fill="transparent" />
+          <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
+          <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
+          <ellipse cx="-4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
+        </g>
+        <g class="print nightly" transform="translate(1106 286) rotate(16)" tabindex="0" role="button" aria-label="Dấu chân mèo">
+          <circle r="30" fill="transparent" />
+          <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
+          <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
+          <ellipse cx="-4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
+        </g>
         <path d="M700 40Q830 130 970 64" fill="none" stroke="#a3305c" stroke-width="3" />
         <g id="flags"></g>
         <g id="calendar" class="hot" data-k="su" tabindex="0" role="button" aria-label="Về Su">
@@ -90,10 +107,29 @@
         </g>
         <rect class="v" x="-2000" y="720" width="5440" height="800" style="fill: var(--desk)" />
         <rect class="v" x="-2000" y="720" width="5440" height="22" style="fill: var(--edge)" />
+        <g id="lamp" class="hot" tabindex="0" role="button" aria-label="Bật tắt đèn bàn">
+          <rect x="24" y="420" width="92" height="310" fill="transparent" />
+          <path
+            d="M62 716L42 570L92 462"
+            fill="none"
+            stroke="#a3305c"
+            stroke-width="9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="42" cy="570" r="9" fill="#8f1f48" />
+          <ellipse cx="62" cy="722" rx="36" ry="10" fill="#8f1f48" />
+          <g transform="translate(92 458) rotate(-35)">
+            <circle class="bulb" cy="42" r="15" />
+            <path d="M-15-12h30l22 52h-74z" fill="#ffd98a" stroke="#ffd98a" stroke-width="6" stroke-linejoin="round" />
+            <rect x="-11" y="-24" width="22" height="14" rx="5" fill="#a3305c" />
+          </g>
+        </g>
         <g id="books" class="hot" data-k="hoc" tabindex="0" role="button" aria-label="Học vấn">
           <g id="bk"></g>
           <g class="tag" data-t="Học vấn" data-x="232" data-y="402" data-w="126"></g>
         </g>
+        <path id="beam" d="M96 512L146 476L440 722H112z" />
         <g id="gavel" class="hot" data-k="toa" tabindex="0" role="button" aria-label="Phiên toà giả định">
           <rect x="400" y="560" width="250" height="180" fill="transparent" />
           <g fill="none" stroke="#fffafb" stroke-width="5">
@@ -128,6 +164,7 @@
           <g class="tag" data-t="Bài viết" data-x="847" data-y="454" data-w="120"></g>
         </g>
         <g id="cup" class="hot" data-k="thich" tabindex="0" role="button" aria-label="Sở thích">
+          <rect x="1015" y="524" width="120" height="204" fill="transparent" />
           <g class="steam">
             <path d="M1062 604q-10-14 0-28t0-28" />
             <path d="M1088 604q10-14 0-28t0-28" />
@@ -147,54 +184,91 @@
           role="button"
           aria-label="Vuốt mèo"
         >
-          <path id="tail" d="M78 70C120 78 134 42 108 22" fill="none" stroke="#fff6f8" stroke-width="18" stroke-linecap="round" />
-          <g class="body">
-            <path d="M-92 82C-100 8-50-16 4-16S104 8 96 82z" fill="#fff6f8" />
-            <path d="M24-14C58-10 84 10 92 40 66 44 30 22 24-14z" fill="#fbc9a4" />
-          </g>
-          <ellipse cx="-68" cy="77" rx="21" ry="11" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2.5" />
-          <g id="paw">
-            <path d="M-22 60v14" stroke="#fff6f8" stroke-width="26" stroke-linecap="round" />
-            <ellipse cx="-24" cy="77" rx="21" ry="11" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2.5" />
-          </g>
-          <g id="head" style="transform-origin: -46px 40px">
-            <g class="ear" style="transform-origin: -80px -24px">
-              <path d="M-100-2L-98-54Q-97-60-91-57L-58-38z" fill="#fff6f8" />
-              <path d="M-91-20l1-25 18 11z" fill="#f4a3b9" />
+          <g class="leap">
+            <path
+              id="tail"
+              d="M78 70C120 78 134 42 108 22"
+              fill="none"
+              stroke="#fff6f8"
+              stroke-width="18"
+              stroke-linecap="round"
+            />
+            <g class="body">
+              <path d="M-92 82C-100 8-50-16 4-16S104 8 96 82z" fill="#fff6f8" />
+              <path d="M24-14C58-10 84 10 92 40 66 44 30 22 24-14z" fill="#fbc9a4" />
             </g>
-            <g class="ear r" style="transform-origin: -12px -24px">
-              <path d="M8-2L6-54Q5-60-1-57L-34-38z" fill="#fbc9a4" />
-              <path d="M-1-20l-1-25-18 11z" fill="#f4a3b9" />
+            <ellipse cx="-68" cy="77" rx="21" ry="11" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2.5" />
+            <g id="paw">
+              <path d="M-22 60v14" stroke="#fff6f8" stroke-width="26" stroke-linecap="round" />
+              <ellipse cx="-24" cy="77" rx="21" ry="11" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2.5" />
             </g>
-            <ellipse cx="-46" cy="4" rx="58" ry="47" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2" />
-            <path d="M-34-41C-4-40 9-20 11-2-12-6-30-20-34-41z" fill="#fbc9a4" />
-            <g id="look" fill="#5a1230">
-              <g class="eye">
-                <ellipse cx="-69" cy="2" rx="8.5" ry="10.5" />
-                <circle cx="-72" cy="-2" r="3" fill="#fff" />
+            <g id="head" style="transform-origin: -46px 40px">
+              <g class="ear" style="transform-origin: -80px -24px">
+                <path d="M-100-2L-98-54Q-97-60-91-57L-58-38z" fill="#fff6f8" />
+                <path d="M-91-20l1-25 18 11z" fill="#f4a3b9" />
               </g>
-              <g class="eye">
-                <ellipse cx="-23" cy="2" rx="8.5" ry="10.5" />
-                <circle cx="-26" cy="-2" r="3" fill="#fff" />
+              <g class="ear r" style="transform-origin: -12px -24px">
+                <path d="M8-2L6-54Q5-60-1-57L-34-38z" fill="#fbc9a4" />
+                <path d="M-1-20l-1-25-18 11z" fill="#f4a3b9" />
               </g>
+              <ellipse cx="-46" cy="4" rx="58" ry="47" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2" />
+              <path d="M-34-41C-4-40 9-20 11-2-12-6-30-20-34-41z" fill="#fbc9a4" />
+              <g id="look" fill="#5a1230">
+                <g class="eye">
+                  <ellipse cx="-69" cy="2" rx="8.5" ry="10.5" />
+                  <circle cx="-72" cy="-2" r="3" fill="#fff" />
+                </g>
+                <g class="eye">
+                  <ellipse cx="-23" cy="2" rx="8.5" ry="10.5" />
+                  <circle cx="-26" cy="-2" r="3" fill="#fff" />
+                </g>
+              </g>
+              <g fill="none" stroke="#5a1230" stroke-width="4" stroke-linecap="round">
+                <path id="sleepE" d="M-78 3q9 8 18 0M-32 3q9 8 18 0" />
+                <path id="happyE" d="M-78 5q9-11 18 0M-32 5q9-11 18 0" />
+                <path stroke-width="3" d="M-55 19q4.500 6 9 0q4.500 6 9 0" />
+              </g>
+              <ellipse id="yawn" cx="-46" cy="27" rx="10" ry="12" fill="#a3205a" />
+              <path d="M-50 13h8l-4 5z" fill="#e0467c" />
+              <ellipse class="cheek" cx="-86" cy="18" rx="9" ry="5.500" fill="#f7a9bd" />
+              <ellipse class="cheek" cx="-6" cy="18" rx="9" ry="5.500" fill="#f7a9bd" />
             </g>
-            <g fill="none" stroke="#5a1230" stroke-width="4" stroke-linecap="round">
-              <path id="sleepE" d="M-78 3q9 8 18 0M-32 3q9 8 18 0" />
-              <path id="happyE" d="M-78 5q9-11 18 0M-32 5q9-11 18 0" />
-              <path stroke-width="3" d="M-55 19q4.500 6 9 0q4.500 6 9 0" />
+            <g fill="#e0467c" transform="translate(46 98)">
+              <path d="M-92-44c-13-15-28-10-26 2s16 12 26-2zM-92-44c13-15 28-10 26 2s-16 12-26-2z" />
+              <circle cx="-92" cy="-44" r="5" fill="#a3205a" />
             </g>
-            <path d="M-50 13h8l-4 5z" fill="#e0467c" />
-            <ellipse class="cheek" cx="-86" cy="18" rx="9" ry="5.500" fill="#f7a9bd" />
-            <ellipse class="cheek" cx="-6" cy="18" rx="9" ry="5.500" fill="#f7a9bd" />
+            <g id="zz" font-size="24">
+              <text x="18" y="-46">z</text>
+              <text x="18" y="-46">z</text>
+              <text x="18" y="-46">z</text>
+            </g>
           </g>
-          <g fill="#e0467c" transform="translate(46 98)">
-            <path d="M-92-44c-13-15-28-10-26 2s16 12 26-2zM-92-44c13-15 28-10 26 2s-16 12-26-2z" />
-            <circle cx="-92" cy="-44" r="5" fill="#a3205a" />
-          </g>
-          <g id="zz" font-size="24">
-            <text x="18" y="-46">z</text>
-            <text x="18" y="-46">z</text>
-            <text x="18" y="-46">z</text>
+        </g>
+        <g class="print" transform="translate(950 742) rotate(-8)" tabindex="0" role="button" aria-label="Dấu chân mèo">
+          <circle r="30" fill="transparent" />
+          <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
+          <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
+          <ellipse cx="-4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
+        </g>
+        <g class="print" transform="translate(1374 838) rotate(20)" tabindex="0" role="button" aria-label="Dấu chân mèo">
+          <circle r="30" fill="transparent" />
+          <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
+          <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
+          <ellipse cx="-4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
+        </g>
+        <g id="yarn" tabindex="0" role="button" aria-label="Ném cuộn len cho mèo">
+          <path id="thread" fill="none" stroke="#c9285f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="ball">
+            <circle r="38" fill="transparent" />
+            <circle r="28" fill="#e0467c" />
+            <g fill="none" stroke-width="3" stroke-linecap="round">
+              <path stroke="#ff9dbb" d="M-25-10Q-4-24 20-19M-27 1Q-2-14 26-9M-26 11Q0-3 28 1" />
+              <path stroke="#a3205a" d="M-14 23Q-4 4-9-26M-2 27Q9 6 3-27M11 25Q20 8 15-23" />
+            </g>
           </g>
         </g>
         <g id="hearts"></g>
@@ -205,10 +279,180 @@
         </g>
       </svg>
     </div>
-    <div id="card" role="dialog" aria-labelledby="ct">
-      <h2 id="ct"></h2>
-      <p id="cp"></p>
-      <button type="button">Đóng lại</button>
+    <!-- Nội dung từng mục: sửa chữ trực tiếp ở đây -->
+    <div id="card" role="dialog" aria-modal="true">
+      <section class="panel idcard" data-panel="su" aria-label="Về Su">
+        <h2>Về Su</h2>
+        <div>
+          <svg viewBox="0 0 276 276" aria-hidden="true">
+            <rect width="276" height="276" fill="#f7b4c6" />
+            <path d="M62 276C48 190 54 62 138 58s92 130 78 218z" fill="#5f2a35" />
+            <path d="M52 276c6-44 42-58 86-58s80 14 86 58z" fill="#fff6f8" />
+            <path d="M118 190h40v36q-20 20-40 0z" fill="#f3c3ae" />
+            <path d="M104 226l34 26 34-26 14 12-34 38h-28l-34-38z" fill="#c9285f" />
+            <ellipse cx="138" cy="146" rx="50" ry="56" fill="#fbd6c5" />
+            <path d="M84 150c-2-58 24-76 54-76s58 20 54 76c-10-22-24-36-34-46-16 18-50 26-74 46z" fill="#5f2a35" />
+            <path
+              d="M108 152q9-9 18 0M150 152q9-9 18 0M128 176q10 9 20 0"
+              fill="none"
+              stroke="#5a1230"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <ellipse cx="106" cy="168" rx="9" ry="5.5" fill="#f59ab0" />
+            <ellipse cx="170" cy="168" rx="9" ry="5.5" fill="#f59ab0" />
+            <path d="M186 82c-14-20-36-20-34-4s20 16 34 4zM186 82c14-20 36-20 34-4s-20 16-34 4z" fill="#e0467c" />
+            <circle cx="186" cy="82" r="7" fill="#b01f52" />
+          </svg>
+          <dl>
+            <dt>Tên</dt>
+            <dd>Nguyễn Thanh Cẩm Tiên</dd>
+            <dt>Biệt danh</dt>
+            <dd>Su</dd>
+            <dt>Sinh nhật</dt>
+            <dd>28/03</dd>
+            <dt>Trường</dt>
+            <dd>Đại học Cần Thơ, ngành luật</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="panel book" data-panel="hoc" aria-label="Học vấn">
+        <div class="page base">
+          <h3>Chứng chỉ</h3>
+          <p>Su đang cập nhật.</p>
+          <button class="print" type="button" aria-label="Dấu chân mèo">
+            <svg viewBox="-20 -18 40 40">
+              <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
+              <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
+              <ellipse cx="-4.500" cy="-7" rx="4" ry="6" />
+              <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
+              <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
+            </svg>
+          </button>
+        </div>
+        <div class="leaf">
+          <div class="page front">
+            <h3>Đang học</h3>
+            <p>Sinh viên luật, Đại học Cần Thơ.</p>
+          </div>
+          <div class="page back">
+            <h3>Học bổng</h3>
+            <p>Su đang cập nhật.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="page front cover">
+            <h2>Học vấn</h2>
+            <p>Cẩm Tiên</p>
+          </div>
+          <div class="page back">
+            <h3>Chuyên ngành</h3>
+            <p>Su đang cập nhật.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel folder" data-panel="toa" aria-label="Phiên toà giả định">
+        <span class="tab">Hồ sơ của Su</span>
+        <div class="sheet">
+          <h2>Phiên toà giả định</h2>
+          <dl>
+            <dt>Cuộc thi</dt>
+            <dd>Su đang cập nhật</dd>
+            <dt>Vai trò</dt>
+            <dd>Su đang cập nhật</dd>
+            <dt>Kết quả</dt>
+            <dd>Su đang cập nhật</dd>
+          </dl>
+          <button class="stamp" type="button" aria-label="Đóng dấu lại">
+            <svg viewBox="0 0 230 230" aria-hidden="true">
+              <g fill="none" stroke="#c9285f">
+                <circle cx="115" cy="115" r="106" stroke-width="7" />
+                <circle cx="115" cy="115" r="70" stroke-width="3" />
+              </g>
+              <path id="ring" d="M32 115a83 83 0 1 1 166 0a83 83 0 1 1-166 0" fill="none" />
+              <text textLength="500"><textPath href="#ring">ĐÃ THỤ LÝ ♥ HỒ SƠ CỦA SU ♥</textPath></text>
+              <path d="M115 156c-50-32-42-70-18-70 10 0 16 8 18 14 2-6 8-14 18-14 24 0 32 38-18 70z" fill="#c9285f" />
+            </svg>
+          </button>
+        </div>
+        <div class="flap"></div>
+      </section>
+
+      <section class="panel screen" data-panel="viet" aria-label="Bài viết">
+        <h2><span>Bài viết</span></h2>
+        <p><span>Bài nghiên cứu: Su đang cập nhật.</span></p>
+        <p><span>Bình luận án: Su đang cập nhật.</span></p>
+        <p><span>Tiểu luận: Su đang cập nhật.</span></p>
+      </section>
+
+      <section class="panel photos" data-panel="thich" aria-label="Sở thích">
+        <h2>Sở thích</h2>
+        <div>
+          <figure>
+            <svg viewBox="0 0 120 120">
+              <rect width="120" height="120" fill="#ffe3b8" />
+              <path d="M82 52c24-4 26 30-2 32" fill="none" stroke="#c9285f" stroke-width="8" />
+              <path d="M24 42h62c2 38-10 58-31 58S22 80 24 42z" fill="#e0467c" />
+              <ellipse cx="55" cy="42" rx="31" ry="7" fill="#8f1f48" />
+            </svg>
+            <figcaption>Trà</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 120">
+              <rect width="120" height="120" fill="#f7b4c6" />
+              <path d="M26 62l2-40 28 18zM94 62l-2-40-28 18z" fill="#fff6f8" />
+              <ellipse cx="60" cy="70" rx="40" ry="33" fill="#fff6f8" />
+              <path
+                d="M38 68q7-8 14 0M68 68q7-8 14 0M54 82q3 5 6 0 3 5 6 0"
+                fill="none"
+                stroke="#5a1230"
+                stroke-width="3.500"
+                stroke-linecap="round"
+              />
+              <circle cx="34" cy="80" r="5" fill="#f7a9bd" />
+              <circle cx="86" cy="80" r="5" fill="#f7a9bd" />
+            </svg>
+            <figcaption>Mèo</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 120 120">
+              <rect width="120" height="120" fill="#fbd0da" />
+              <rect x="20" y="78" width="80" height="20" rx="4" fill="#8f1f48" />
+              <rect x="28" y="56" width="70" height="20" rx="4" fill="#ffd98a" />
+              <rect x="24" y="34" width="72" height="20" rx="4" fill="#c9285f" />
+            </svg>
+            <figcaption>Đọc sách</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Lời nhắn khi tìm đủ 5 dấu chân: đang là chữ tạm, Su viết lại nhé -->
+      <section class="panel letter" data-panel="thu" aria-label="Lời nhắn của Su">
+        <h2>Bạn tìm ra hết rồi!</h2>
+        <p>
+          Cảm ơn bạn đã chịu khó ngó nghiêng khắp phòng mình. Chúc bạn một ngày thật nhẹ nhàng, và nhớ vuốt mèo thêm cái nữa trước
+          khi đi nhé.
+        </p>
+        <p class="sign">Su</p>
+      </section>
+
+      <div class="bar">
+        <button id="prev" type="button">Trang trước</button>
+        <button id="next" type="button">Trang sau</button>
+        <button id="close" type="button">Đóng lại</button>
+      </div>
+    </div>
+    <div id="toast" role="status">
+      <span id="paws" aria-hidden="true"
+        ><svg viewBox="-20 -18 40 40">
+          <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
+          <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
+          <ellipse cx="-4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
+          <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" /></svg></span
+      ><span id="toastT"></span>
     </div>
     <div id="cursor" aria-hidden="true">
       <svg viewBox="0 0 60 60">
@@ -233,5 +477,9 @@
       </svg>
     </div>
     <script src="main.js"></script>
+    <script src="panels.js"></script>
+    <script src="yarn.js"></script>
+    <script src="hunt.js"></script>
+    <script src="intro.js"></script>
   </body>
 </html>

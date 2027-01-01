@@ -2,7 +2,6 @@ const $ = (selector) => document.querySelector(selector);
 const scene = $('#scene');
 const cat = $('#cat');
 const cursor = $('#cursor');
-const card = $('#card');
 
 // Toạ độ đầu mèo trong viewBox của #scene
 const CAT_HEAD = { x: 1215, y: 632 };
@@ -15,14 +14,8 @@ const SOCIALS = {
   linkedin: '',
 };
 
-const CARDS = {
-  su: ['Về Su', 'Tên: Nguyễn Thanh Cẩm Tiên\nBiệt danh: Su\nSinh nhật: 28/03\nSinh viên luật, Đại học Cần Thơ'],
-  hoc: ['Học vấn', 'Sinh viên luật, Đại học Cần Thơ.\nChỗ này để thêm chuyên ngành, điểm số và học bổng.'],
-  toa: ['Phiên toà giả định', 'Chỗ này để các cuộc thi đã tham gia, vai trò và kết quả.'],
-  viet: ['Bài viết', 'Chỗ này để bài nghiên cứu, bình luận án, mỗi bài kèm vài dòng tóm tắt.'],
-  thich: ['Sở thích', 'Chỗ này để những điều nhỏ xinh: trà, mèo, sách đang đọc.'],
-};
 const CAT_LINES = ['Meo!', 'Su ơi, đói!', 'Phản đối!', 'Xin toà cho ngủ thêm.', 'Grừ grừ...', 'Cho em xin miếng cá.'];
+const HINT = 'Em giấu 5 dấu chân đó!';
 
 /* ---------- Đồ vật lặp lại: cờ, sách, nhãn ---------- */
 
@@ -67,6 +60,8 @@ let sleepTimer, happyTimer, sayTimer;
 let petted = 0;
 let lastPoint = null;
 let lastLine = -1;
+let meows = 0;
+let distraction = null; // cuộn len đang chuyển động: mèo nhìn nó thay vì nhìn con trỏ
 
 function wake() {
   cat.classList.remove('asleep');
@@ -107,7 +102,7 @@ function meow() {
   beHappy(CAT_HEAD.x, CAT_HEAD.y - 60);
   cat.classList.add('meow');
   setTimeout(() => cat.classList.remove('meow'), 600);
-  say(CAT_LINES[next]);
+  say(++meows === 2 ? HINT : CAT_LINES[next]);
 }
 
 function watch(point) {
@@ -122,15 +117,17 @@ function watch(point) {
   $('#head').style.transform = `translate(${dx * pull * 3}px, ${dy * pull * 2}px) rotate(${dx * pull * 3}deg)`;
 }
 
+const toScene = (event) => new DOMPoint(event.clientX, event.clientY).matrixTransform(scene.getScreenCTM().inverse());
+
 /* ---------- Con trỏ mèo ---------- */
 
 addEventListener('pointermove', (event) => {
   cursor.style.transform = `translate(${event.clientX - 4}px, ${event.clientY - 4}px)`;
   cursor.classList.toggle('in', event.pointerType === 'mouse');
-  cursor.classList.toggle('hot', Boolean(event.target.closest('.hot, a, button')));
+  cursor.classList.toggle('hot', Boolean(event.target.closest('.hot, .print, #yarn, a, button')));
 
-  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(scene.getScreenCTM().inverse());
-  watch(point);
+  const point = toScene(event);
+  if (!distraction) watch(point);
   if (event.target.closest('#cat') && lastPoint) {
     petted += Math.hypot(point.x - lastPoint.x, point.y - lastPoint.y);
     if (petted > 170) {
@@ -146,27 +143,11 @@ for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => 
 
 /* ---------- Bấm vào đồ trên bàn ---------- */
 
-let opener = null;
-
-function openCard(item) {
-  const [title, body] = CARDS[item.dataset.k];
-  opener = item;
-  $('#ct').textContent = title;
-  $('#cp').textContent = body;
-  card.classList.add('on');
-  card.querySelector('button').focus({ preventScroll: true });
-}
-
-function closeCard() {
-  if (!card.classList.contains('on')) return;
-  card.classList.remove('on');
-  opener.focus({ preventScroll: true });
-}
-
 function activate(item) {
   if (item.id === 'cat') return meow();
   if (item.id === 'window') return document.body.classList.toggle('night');
-  if (item.id !== 'gavel') return openCard(item);
+  if (item.id === 'lamp') return document.body.classList.toggle('lampoff');
+  if (item.id !== 'gavel') return openPanel(item.dataset.k, item);
 
   // Gõ búa xong mới mở thẻ; tiếng gõ làm mèo giật mình
   item.classList.remove('knock');
@@ -176,21 +157,20 @@ function activate(item) {
     wake();
     say('Giật cả mình!');
   }, 180);
-  setTimeout(() => openCard(item), 900);
+  setTimeout(() => openPanel(item.dataset.k, item), 900);
 }
 
-for (const item of document.querySelectorAll('.hot')) {
-  item.addEventListener('click', () => activate(item));
-  item.addEventListener('keydown', (event) => {
+// Nút vẽ trong SVG không tự nhận phím, nên nối cả click lẫn Enter/Space
+function onPress(element, action) {
+  element.addEventListener('click', action);
+  if (element instanceof HTMLButtonElement) return;
+  element.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
-    activate(item);
+    action(event);
   });
 }
-card.querySelector('button').addEventListener('click', closeCard);
-addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeCard();
-});
+for (const item of document.querySelectorAll('.hot')) onPress(item, () => activate(item));
 
 /* ---------- Link mạng xã hội ---------- */
 
