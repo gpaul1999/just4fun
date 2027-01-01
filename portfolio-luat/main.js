@@ -104,14 +104,16 @@ function drawBooks() {
   }).join('');
 }
 
+// Trên điện thoại cả cảnh bị thu nhỏ nên nhãn được phóng lên cho dễ đọc (layout.js đặt data-zoom)
 function drawTags() {
   for (const tag of document.querySelectorAll('.tag')) {
     const label = L(tag.dataset.t, tag.dataset.enT);
     const [x, y, w] = [tag.dataset.x, tag.dataset.y, L(tag.dataset.w, tag.dataset.enW)].map(Number);
-    tag.innerHTML = `
+    const tip = y + 53;
+    tag.innerHTML = `<g transform="translate(${x} ${tip}) scale(${tag.dataset.zoom || 1}) translate(${-x} ${-tip})">
     <path d="M${x - 10} ${y + 42}l10 11 10-11z"/>
     <rect x="${x - w / 2}" y="${y}" width="${w}" height="44" rx="22"/>
-    <text x="${x}" y="${y + 29}">${label}</text>`;
+    <text x="${x}" y="${y + 29}">${label}</text></g>`;
   }
 }
 drawBooks();
@@ -270,7 +272,3 @@ for (const link of document.querySelectorAll('[data-social]')) {
     });
   }
 }
-
-// Điện thoại: cảnh rộng hơn màn hình, cuộn sẵn tới chỗ con mèo
-const scroller = $('.scroll');
-scroller.scrollLeft = scroller.scrollWidth;

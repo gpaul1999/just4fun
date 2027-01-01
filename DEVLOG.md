@@ -10,3 +10,4 @@
 - 2027-01-01: `portfolio-luat/`: vẽ lại đèn bàn (chụp xếp nếp, dây kéo trái tim), laptop thành MacBook, thẻ Bài viết kiểu cửa sổ macOS.
 - 2027-01-01: `portfolio-luat/`: thêm ô nổi chọn ngôn ngữ "Xin chào! / Hi!" và bản tiếng Anh cho toàn trang, nhớ lựa chọn lần trước.
 - 2027-01-01: `portfolio-luat/`: rê chuột vào cuốn sách luật nào thì chỉ cuốn đó được rút lên.
+- 2027-01-01: `portfolio-luat/`: bản điện thoại hiện đủ cả phòng trong một màn hình (thêm kệ tường, bỏ kéo ngang); chạm bỏ qua màn mở đầu không còn mở nhầm thẻ.

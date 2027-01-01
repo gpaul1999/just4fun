@@ -2,7 +2,6 @@
 {
   const RADIUS = 28;
   const FLOOR = 766 - RADIUS;
-  const LEFT = 40;
   const RIGHT = 1400;
   const yarn = $('#yarn');
   const ballArt = $('#ball');
@@ -45,8 +44,8 @@
       ball.y = 30;
       ball.vy = Math.abs(ball.vy) * 0.5;
     }
-    if (ball.x < LEFT || ball.x > RIGHT) {
-      ball.x = Math.max(LEFT, Math.min(RIGHT, ball.x));
+    if (ball.x < sceneLeft + 40 || ball.x > RIGHT) {
+      ball.x = Math.max(sceneLeft + 40, Math.min(RIGHT, ball.x));
       ball.vx *= ball.x === RIGHT ? -0.3 : -0.65; // vách bên mèo nảy nhẹ để bóng ở lại cho mèo vồ
     }
     ball.spin += (ball.vx / RADIUS) * 57.3;
@@ -167,7 +166,7 @@
   yarn.addEventListener('pointermove', (event) => {
     if (!held) return;
     const point = toScene(event);
-    const x = Math.max(LEFT, Math.min(RIGHT, point.x + grab.dx));
+    const x = Math.max(sceneLeft + 40, Math.min(RIGHT, point.x + grab.dx));
     const y = Math.max(30, Math.min(FLOOR, point.y + grab.dy));
     const frames = Math.max(0.5, (event.timeStamp - grab.time) / (1000 / 60));
     const keep = 0.6 ** frames; // vận tốc cũ phai dần theo thời gian

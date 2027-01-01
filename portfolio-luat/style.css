@@ -617,9 +617,6 @@ button:focus-visible {
   outline-offset: 3px;
 }
 @media (max-aspect-ratio: 1/1) {
-  :root {
-    --w: calc(70dvh * 1.6);
-  }
   header {
     left: 1.25rem;
     right: 1.25rem;
@@ -635,12 +632,12 @@ button:focus-visible {
   nav {
     left: 0;
     right: 0;
-    bottom: 1.25rem;
+    bottom: 0.8rem;
     justify-content: center;
   }
   nav a {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     padding: 0;
     justify-content: center;
   }
@@ -649,12 +646,10 @@ button:focus-visible {
     clip-path: inset(50%);
   }
   .scroll {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
+    overflow: hidden;
   }
   #scene {
-    left: 0;
+    aspect-ratio: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -676,14 +671,11 @@ button:focus-visible {
   }
 }
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) {
-  :root {
-    --w: calc(62dvh * 1.6);
-  }
   header {
     top: 1rem;
   }
   h1 {
-    font-size: 1.9rem;
+    font-size: min(1.9rem, 8.2vw);
   }
   header p {
     font-size: 0.85rem;
@@ -697,6 +689,20 @@ button:focus-visible {
   }
   header p + p {
     display: none;
+  }
+}
+/* Kệ tường chỉ có ở màn dọc */
+#shelf {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  #shelf {
+    display: inline;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+  header p {
+    font-size: 1.2rem;
   }
 }
 .night .sheen {

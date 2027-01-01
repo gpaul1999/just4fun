@@ -33,10 +33,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     dark.remove();
     title.innerHTML = original;
     title.removeAttribute('aria-label');
-    removeEventListener('pointerdown', finish);
     removeEventListener('keydown', finish);
   }
-  addEventListener('pointerdown', finish);
+  dark.addEventListener('click', finish); // nghe trên lớp tối để cú chạm bỏ qua không bấm luôn món đồ bên dưới
   addEventListener('keydown', finish);
 
   const at = (time, action) => timers.push(setTimeout(action, time));
