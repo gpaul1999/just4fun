@@ -133,6 +133,50 @@ h1 {
 header p {
   font-size: max(1rem, calc(var(--w) * 0.0145));
   margin-top: 0.7em;
+  max-width: calc(var(--w) * 0.4);
+}
+nav {
+  position: absolute;
+  z-index: 1;
+  left: calc(50vw - var(--w) / 2 + var(--w) * 0.067);
+  bottom: calc(var(--w) * 0.03);
+  display: flex;
+  gap: 0.625rem;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem 0 0.9rem;
+  border-radius: 99px;
+  background: #fffafb;
+  color: #5a1230;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.35s var(--ease);
+}
+nav a:hover {
+  transform: translateY(-4px) rotate(-2deg);
+}
+nav a:active {
+  transform: scale(0.95);
+}
+nav a:focus-visible {
+  outline: 3px solid #5a1230;
+  outline-offset: 3px;
+}
+nav svg {
+  width: 22px;
+  height: 22px;
+  fill: #c9285f;
+}
+#calendar .page {
+  transform-origin: 800px 221px;
+  transition: transform 0.45s var(--ease);
+}
+#calendar:hover .page {
+  transform: rotate(-6deg);
 }
 .scroll {
   position: absolute;
@@ -572,6 +616,9 @@ header p {
   visibility: visible;
   transform: translate(-50%, -50%) rotate(-1deg);
 }
+#card p {
+  white-space: pre-line;
+}
 #card h2 {
   font:
     700 1.9rem/1.2 Mali,
@@ -607,6 +654,23 @@ button:focus-visible {
   }
   header p {
     font-size: 1rem;
+    max-width: none;
+  }
+  nav {
+    left: 0;
+    right: 0;
+    bottom: 1.25rem;
+    justify-content: center;
+  }
+  nav a {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+  nav span {
+    position: absolute;
+    clip-path: inset(50%);
   }
   .scroll {
     overflow-x: auto;
@@ -625,5 +689,17 @@ button:focus-visible {
   }
   .steam path {
     opacity: 0.6;
+  }
+}
+/* Màn thấp (điện thoại nhỏ hoặc xoay ngang): bỏ dòng hướng dẫn để chữ không đè lên hình */
+@media (max-height: 700px) and (max-aspect-ratio: 1/1), (max-height: 500px) {
+  header p + p {
+    display: none;
+  }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  header p {
+    font-size: 0.75rem;
+    line-height: 1.4;
   }
 }

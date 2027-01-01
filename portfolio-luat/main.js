@@ -7,13 +7,22 @@ const card = $('#card');
 // Toạ độ đầu mèo trong viewBox của #scene
 const CAT_HEAD = { x: 1215, y: 632 };
 
+// Điền link vào đây, ví dụ facebook: 'https://facebook.com/ten-cua-su'. Để trống thì mèo báo chưa có link.
+const SOCIALS = {
+  facebook: '',
+  instagram: '',
+  tiktok: '',
+  linkedin: '',
+};
+
 const CARDS = {
-  hoc: ['Học vấn', 'Chỗ này để trường, chuyên ngành, điểm số và học bổng của bạn ấy.'],
+  su: ['Về Su', 'Tên: Nguyễn Thanh Cẩm Tiên\nBiệt danh: Su\nSinh nhật: 28/03\nSinh viên luật, Đại học Cần Thơ'],
+  hoc: ['Học vấn', 'Sinh viên luật, Đại học Cần Thơ.\nChỗ này để thêm chuyên ngành, điểm số và học bổng.'],
   toa: ['Phiên toà giả định', 'Chỗ này để các cuộc thi đã tham gia, vai trò và kết quả.'],
   viet: ['Bài viết', 'Chỗ này để bài nghiên cứu, bình luận án, mỗi bài kèm vài dòng tóm tắt.'],
   thich: ['Sở thích', 'Chỗ này để những điều nhỏ xinh: trà, mèo, sách đang đọc.'],
 };
-const CAT_LINES = ['Meo!', 'Phản đối!', 'Xin toà cho ngủ thêm.', 'Grừ grừ...', 'Cho em xin miếng cá.'];
+const CAT_LINES = ['Meo!', 'Su ơi, đói!', 'Phản đối!', 'Xin toà cho ngủ thêm.', 'Grừ grừ...', 'Cho em xin miếng cá.'];
 
 /* ---------- Đồ vật lặp lại: cờ, sách, nhãn ---------- */
 
@@ -118,7 +127,7 @@ function watch(point) {
 addEventListener('pointermove', (event) => {
   cursor.style.transform = `translate(${event.clientX - 4}px, ${event.clientY - 4}px)`;
   cursor.classList.toggle('in', event.pointerType === 'mouse');
-  cursor.classList.toggle('hot', Boolean(event.target.closest('.hot, button')));
+  cursor.classList.toggle('hot', Boolean(event.target.closest('.hot, a, button')));
 
   const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(scene.getScreenCTM().inverse());
   watch(point);
@@ -182,6 +191,23 @@ card.querySelector('button').addEventListener('click', closeCard);
 addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeCard();
 });
+
+/* ---------- Link mạng xã hội ---------- */
+
+for (const link of document.querySelectorAll('[data-social]')) {
+  const url = SOCIALS[link.dataset.social];
+  if (url) {
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+  } else {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      wake();
+      say('Su chưa gắn link này.');
+    });
+  }
+}
 
 // Điện thoại: cảnh rộng hơn màn hình, cuộn sẵn tới chỗ con mèo
 const scroller = $('.scroll');

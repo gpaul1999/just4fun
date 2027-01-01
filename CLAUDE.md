@@ -74,7 +74,7 @@ and each new session starts with full context in under a minute.
 Repo chứa nhiều trang web nhỏ, đẹp, cho vui. Mỗi web nằm trong một thư mục riêng ở gốc repo, không dùng chung file với nhau.
 
 - `portfolio-luat/`: portfolio cho một bạn nữ ngành luật, tone hồng, dễ thương. HTML/CSS/JS thuần, mở `index.html` là chạy.
-  Tên "Minh Anh" và nội dung các thẻ là chữ tạm, chờ thông tin thật. Con trỏ hình mèo là yêu cầu của user, giữ nguyên dù skill design khuyên tránh.
+  Chủ trang: Nguyễn Thanh Cẩm Tiên (Su). Nội dung các thẻ còn là chữ tạm. Link mạng xã hội điền ở `SOCIALS` đầu `main.js`. Con trỏ hình mèo là yêu cầu của user, giữ nguyên dù skill design khuyên tránh.
 
 `DEVLOG.md`: 1 dòng / task, xoá entry cũ hơn 7 ngày, quá 30 dòng thì nén thành dòng tóm tắt.
 
