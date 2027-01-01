@@ -48,6 +48,25 @@
     <div class="scroll">
       <svg id="scene" viewBox="0 0 1440 900" role="group" aria-label="Bàn học">
         <defs>
+          <clipPath id="back">
+            <path d="M-86 82C-104 44-90 6-48-4C-16-12 32-14 64 10C92 32 102 62 95 75C92 82 86 82 78 82z" />
+          </clipPath>
+          <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".35" stop-color="#fffdfc" />
+            <stop offset="1" stop-color="#fae6e8" />
+          </linearGradient>
+          <radialGradient id="face" cx=".5" cy=".4" r=".65">
+            <stop offset=".6" stop-color="#fffdfc" />
+            <stop offset="1" stop-color="#fcebed" />
+          </radialGradient>
+          <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".25" stop-color="#4b2434" />
+            <stop offset="1" stop-color="#b0738a" />
+          </linearGradient>
+          <radialGradient id="blush">
+            <stop stop-color="#f59fb5" stop-opacity=".85" />
+            <stop offset="1" stop-color="#f59fb5" stop-opacity="0" />
+          </radialGradient>
           <clipPath id="win">
             <rect x="1028" y="88" width="294" height="312" rx="147" />
             <rect x="1028" y="240" width="294" height="160" />
@@ -65,7 +84,7 @@
               <circle cx="1290" cy="230" r="4" />
               <circle cx="1200" cy="290" r="3" />
             </g>
-            <circle id="sun" cx="1232" cy="196" r="40" fill="#f9b27c" />
+            <circle id="sun" cx="1232" cy="196" r="40" fill="#f8c49b" />
             <path id="moon" d="M1250 160a42 42 0 1 0 22 62 36 36 0 0 1-22-62z" fill="#ffe9b8" />
             <path class="v" d="M1028 340c60-50 110-20 150 0s100 10 144-30v90h-294z" style="fill: var(--hill)" />
           </g>
@@ -73,7 +92,7 @@
           <rect x="990" y="394" width="370" height="18" rx="9" fill="#fff6f8" />
           <path class="cur" d="M1000 70c-30 110-26 226 6 324 34-90 60-200 60-324z" style="fill: var(--curtain)" />
           <path class="cur" d="M1350 70c30 110 26 226-6 324-34-90-60-200-60-324z" style="fill: var(--curtain)" />
-          <rect x="970" y="56" width="410" height="16" rx="8" fill="#a3305c" />
+          <rect x="970" y="56" width="410" height="16" rx="8" fill="#a4506f" />
         </g>
         <g class="print" transform="translate(1012 236) rotate(-14)" tabindex="0" role="button" aria-label="Dấu chân mèo">
           <circle r="30" fill="transparent" />
@@ -91,17 +110,17 @@
           <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
           <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
         </g>
-        <path d="M700 40Q830 130 970 64" fill="none" stroke="#a3305c" stroke-width="3" />
+        <path d="M700 40Q830 130 970 64" fill="none" stroke="#a4506f" stroke-width="3" />
         <g id="flags"></g>
         <g id="calendar" class="hot" data-k="su" tabindex="0" role="button" aria-label="Về Su">
           <g class="page">
-            <path d="M800 222l-34 24h68z" fill="none" stroke="#a3305c" stroke-width="3" stroke-linejoin="round" />
-            <circle cx="800" cy="221" r="5" fill="#a3305c" />
+            <path d="M800 222l-34 24h68z" fill="none" stroke="#a4506f" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="800" cy="221" r="5" fill="#a4506f" />
             <rect x="738" y="244" width="124" height="130" rx="12" fill="#fffafb" />
-            <path d="M738 280v-24a12 12 0 0 1 12-12h100a12 12 0 0 1 12 12v24z" fill="#c9285f" />
+            <path d="M738 280v-24a12 12 0 0 1 12-12h100a12 12 0 0 1 12 12v24z" fill="#bd4c73" />
             <text x="800" y="269" font-size="19" text-anchor="middle" fill="#fff6f8">Tháng 3</text>
-            <text x="800" y="344" font-size="54" text-anchor="middle" fill="#5a1230">28</text>
-            <path d="M842 368c-15-10-12-22-5-22 3 0 4 3 5 5 1-2 2-5 5-5 7 0 10 12-5 22z" fill="#e0467c" />
+            <text x="800" y="344" font-size="54" text-anchor="middle" fill="#552a3b">28</text>
+            <path d="M842 368c-15-10-12-22-5-22 3 0 4 3 5 5 1-2 2-5 5-5 7 0 10 12-5 22z" fill="#dc6c90" />
           </g>
           <g class="tag" data-t="Về Su" data-x="800" data-y="162" data-w="96"></g>
         </g>
@@ -112,17 +131,17 @@
           <path
             d="M62 716L42 570L92 462"
             fill="none"
-            stroke="#a3305c"
+            stroke="#a4506f"
             stroke-width="9"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
-          <circle cx="42" cy="570" r="9" fill="#8f1f48" />
-          <ellipse cx="62" cy="722" rx="36" ry="10" fill="#8f1f48" />
+          <circle cx="42" cy="570" r="9" fill="#8c3a58" />
+          <ellipse cx="62" cy="722" rx="36" ry="10" fill="#8c3a58" />
           <g transform="translate(92 458) rotate(-35)">
             <circle class="bulb" cy="42" r="15" />
-            <path d="M-15-12h30l22 52h-74z" fill="#ffd98a" stroke="#ffd98a" stroke-width="6" stroke-linejoin="round" />
-            <rect x="-11" y="-24" width="22" height="14" rx="5" fill="#a3305c" />
+            <path d="M-15-12h30l22 52h-74z" fill="#fbe0a8" stroke="#fbe0a8" stroke-width="6" stroke-linejoin="round" />
+            <rect x="-11" y="-24" width="22" height="14" rx="5" fill="#a4506f" />
           </g>
         </g>
         <g id="books" class="hot" data-k="hoc" tabindex="0" role="button" aria-label="Học vấn">
@@ -136,17 +155,17 @@
             <ellipse class="ring" cx="500" cy="690" rx="120" ry="34" />
             <ellipse class="ring" cx="500" cy="690" rx="120" ry="34" />
           </g>
-          <ellipse cx="500" cy="722" rx="84" ry="17" fill="#8f1f48" />
-          <rect x="416" y="700" width="168" height="22" fill="#8f1f48" />
-          <ellipse cx="500" cy="700" rx="84" ry="17" fill="#b3305f" />
+          <ellipse cx="500" cy="722" rx="84" ry="17" fill="#8c3a58" />
+          <rect x="416" y="700" width="168" height="22" fill="#8c3a58" />
+          <ellipse cx="500" cy="700" rx="84" ry="17" fill="#b05a7a" />
           <g transform="translate(500 642) rotate(-14)">
             <g id="hammer">
-              <rect x="40" y="-9" width="172" height="18" rx="9" fill="#a3305c" />
-              <rect x="-62" y="-36" width="124" height="72" rx="12" fill="#c9285f" />
-              <rect x="-74" y="-42" width="22" height="84" rx="9" fill="#8f1f48" />
-              <rect x="52" y="-42" width="22" height="84" rx="9" fill="#8f1f48" />
-              <rect x="-30" y="-36" width="9" height="72" fill="#ffd98a" />
-              <rect x="20" y="-36" width="9" height="72" fill="#ffd98a" />
+              <rect x="40" y="-9" width="172" height="18" rx="9" fill="#a4506f" />
+              <rect x="-62" y="-36" width="124" height="72" rx="12" fill="#bd4c73" />
+              <rect x="-74" y="-42" width="22" height="84" rx="9" fill="#8c3a58" />
+              <rect x="52" y="-42" width="22" height="84" rx="9" fill="#8c3a58" />
+              <rect x="-30" y="-36" width="9" height="72" fill="#fbe0a8" />
+              <rect x="20" y="-36" width="9" height="72" fill="#fbe0a8" />
             </g>
           </g>
           <g class="tag" data-t="Phiên toà giả định" data-x="500" data-y="508" data-w="220"></g>
@@ -155,12 +174,12 @@
           <rect x="716" y="520" width="262" height="186" rx="14" fill="#fff6f8" />
           <rect x="730" y="534" width="234" height="156" rx="6" fill="#ffe6ec" />
           <g>
-            <rect class="ln" x="752" y="560" width="150" height="10" rx="5" fill="#f4a3b9" />
-            <rect class="ln" x="752" y="586" width="188" height="10" rx="5" fill="#e0467c" />
-            <rect class="ln" x="752" y="612" width="168" height="10" rx="5" fill="#f4a3b9" />
-            <rect class="ln" x="752" y="638" width="116" height="10" rx="5" fill="#f4a3b9" />
+            <rect class="ln" x="752" y="560" width="150" height="10" rx="5" fill="#f6c3cf" />
+            <rect class="ln" x="752" y="586" width="188" height="10" rx="5" fill="#dc6c90" />
+            <rect class="ln" x="752" y="612" width="168" height="10" rx="5" fill="#f6c3cf" />
+            <rect class="ln" x="752" y="638" width="116" height="10" rx="5" fill="#f6c3cf" />
           </g>
-          <path d="M684 706h326l14 20H670z" fill="#f9dbe3" />
+          <path d="M684 706h326l14 20H670z" fill="#fbe8ec" />
           <g class="tag" data-t="Bài viết" data-x="847" data-y="454" data-w="120"></g>
         </g>
         <g id="cup" class="hot" data-k="thich" tabindex="0" role="button" aria-label="Sở thích">
@@ -169,9 +188,9 @@
             <path d="M1062 604q-10-14 0-28t0-28" />
             <path d="M1088 604q10-14 0-28t0-28" />
           </g>
-          <path d="M1113 642c36-8 40 44-4 46" fill="none" stroke="#c9285f" stroke-width="12" />
-          <path d="M1026 624h98c2 60-18 92-49 92s-51-32-49-92z" fill="#e0467c" />
-          <ellipse cx="1075" cy="624" rx="49" ry="10" fill="#8f1f48" />
+          <path d="M1113 642c36-8 40 44-4 46" fill="none" stroke="#bd4c73" stroke-width="12" />
+          <path d="M1026 624h98c2 60-18 92-49 92s-51-32-49-92z" fill="#dc6c90" />
+          <ellipse cx="1075" cy="624" rx="49" ry="10" fill="#8c3a58" />
           <ellipse cx="1075" cy="720" rx="68" ry="9" fill="#fff6f8" />
           <path d="M1075 692c-24-16-20-34-9-34 5 0 8 4 9 7 1-3 4-7 9-7 11 0 15 18-9 34z" fill="#fff6f8" />
           <g class="tag" data-t="Sở thích" data-x="1075" data-y="480" data-w="122"></g>
@@ -179,63 +198,124 @@
         <g
           id="cat"
           class="hot asleep"
-          transform="translate(1268 628) scale(1.15)"
+          transform="translate(1272 635) scale(1.06)"
           tabindex="0"
           role="button"
           aria-label="Vuốt mèo"
         >
           <g class="leap">
-            <path
-              id="tail"
-              d="M78 70C120 78 134 42 108 22"
-              fill="none"
-              stroke="#fff6f8"
-              stroke-width="18"
-              stroke-linecap="round"
-            />
-            <g class="body">
-              <path d="M-92 82C-100 8-50-16 4-16S104 8 96 82z" fill="#fff6f8" />
-              <path d="M24-14C58-10 84 10 92 40 66 44 30 22 24-14z" fill="#fbc9a4" />
+            <ellipse cx="2" cy="85" rx="106" ry="9" fill="#a4506f" opacity=".16" />
+            <g id="tail" fill="none" stroke-linecap="round">
+              <path d="M76 70C122 80 140 42 112 18" stroke="#ecc9d1" stroke-width="23" />
+              <path d="M76 70C122 80 140 42 112 18" stroke="#fffaf8" stroke-width="20" />
+              <path d="M125.500 44C125 35 121 26 112 18" stroke="#f8cfae" stroke-width="20" />
             </g>
-            <ellipse cx="-68" cy="77" rx="21" ry="11" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2.5" />
+            <g class="body">
+              <path d="M-86 82C-104 44-90 6-48-4C-16-12 32-14 64 10C92 32 102 62 95 75C92 82 86 82 78 82z" fill="url(#fur)" />
+              <path d="M26-14C70-10 100 28 104 66C84 58 70 46 58 36C42 24 28 12 26-14z" fill="#f8cfae" clip-path="url(#back)" />
+              <path
+                d="M-86 82C-104 44-90 6-48-4C-16-12 32-14 64 10C92 32 102 62 95 75C92 82 86 82 78 82z"
+                fill="none"
+                stroke="#ecc9d1"
+                stroke-width="1.800"
+              />
+              <path d="M34 80C26 54 46 34 74 42" fill="none" stroke="#e9c3cc" stroke-width="2.400" stroke-linecap="round" />
+              <ellipse cx="58" cy="78" rx="25" ry="9" fill="#fffdfc" stroke="#ecc9d1" stroke-width="1.800" />
+            </g>
+            <g>
+              <ellipse cx="-68" cy="75" rx="19" ry="12" fill="#fffdfc" stroke="#ecc9d1" stroke-width="1.800" />
+              <path d="M-74 78v6M-64 78v6" stroke="#e9c3cc" stroke-width="2" stroke-linecap="round" />
+            </g>
             <g id="paw">
-              <path d="M-22 60v14" stroke="#fff6f8" stroke-width="26" stroke-linecap="round" />
-              <ellipse cx="-24" cy="77" rx="21" ry="11" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2.5" />
+              <path d="M-24 60v12" stroke="#fef7f7" stroke-width="27" stroke-linecap="round" />
+              <ellipse cx="-24" cy="75" rx="19" ry="12" fill="#fffdfc" stroke="#ecc9d1" stroke-width="1.800" />
+              <path d="M-30 78v6M-20 78v6" stroke="#e9c3cc" stroke-width="2" stroke-linecap="round" />
             </g>
             <g id="head" style="transform-origin: -46px 40px">
-              <g class="ear" style="transform-origin: -80px -24px">
-                <path d="M-100-2L-98-54Q-97-60-91-57L-58-38z" fill="#fff6f8" />
-                <path d="M-91-20l1-25 18 11z" fill="#f4a3b9" />
+              <g class="ear" style="transform-origin: -84px -24px">
+                <path d="M-101-6C-109-34-107-57-99-62C-93-66-70-52-58-40z" fill="#fffaf8" stroke="#ecc9d1" stroke-width="1.800" />
+                <path d="M-94-22C-99-38-98-49-95-51C-91-52-79-44-73-37z" fill="#f7c0cc" />
               </g>
-              <g class="ear r" style="transform-origin: -12px -24px">
-                <path d="M8-2L6-54Q5-60-1-57L-34-38z" fill="#fbc9a4" />
-                <path d="M-1-20l-1-25-18 11z" fill="#f4a3b9" />
+              <g class="ear r" style="transform-origin: -8px -24px">
+                <path d="M9-6C17-34 15-57 7-62C1-66-22-52-34-40z" fill="#f8cfae" stroke="#eebf9e" stroke-width="1.800" />
+                <path d="M2-22C7-38 6-49 3-51C-1-52-13-44-19-37z" fill="#f7c0cc" />
               </g>
-              <ellipse cx="-46" cy="4" rx="58" ry="47" fill="#fff6f8" stroke="#f3cfd9" stroke-width="2" />
-              <path d="M-34-41C-4-40 9-20 11-2-12-6-30-20-34-41z" fill="#fbc9a4" />
-              <g id="look" fill="#5a1230">
+              <path
+                d="M-46-45C-9-45 16-22 16 7C16 13 19 17 23 19C17 21 13 24 11 28C2 45-20 53-46 53C-72 53-94 45-103 28C-105 24-109 21-115 19C-111 17-108 13-108 7C-108-22-83-45-46-45z"
+                fill="url(#face)"
+                stroke="#ecc9d1"
+                stroke-width="1.800"
+                stroke-linejoin="round"
+              />
+              <path d="M-30-43.600C-3-40 15-20 15.800 4C2 0-8-8-16-18C-24-27-29-34-30-43.600z" fill="#f8cfae" />
+              <path
+                d="M-54-44C-53-37-51-33-49-31C-48-35-47-39-46-44C-45-38-43-34-40-32C-39-36-39-40-39-44"
+                fill="#fffaf8"
+                stroke="#ecc9d1"
+                stroke-width="1.600"
+                stroke-linejoin="round"
+              />
+              <g stroke="#dfb4c0" stroke-width="1.700" stroke-linecap="round" fill="none">
+                <path d="M-98 20L-122 15M-98 27L-121 30M6 20L30 15M6 27L29 30" />
+              </g>
+              <ellipse class="cheek" cx="-88" cy="25" rx="13" ry="8" fill="url(#blush)" />
+              <ellipse class="cheek" cx="-4" cy="25" rx="13" ry="8" fill="url(#blush)" />
+              <g id="look">
                 <g class="eye">
-                  <ellipse cx="-69" cy="2" rx="8.5" ry="10.5" />
-                  <circle cx="-72" cy="-2" r="3" fill="#fff" />
+                  <ellipse cx="-71" cy="8" rx="11.500" ry="13.500" fill="url(#iris)" />
+                  <circle cx="-75" cy="3" r="4.300" fill="#fff" />
+                  <circle cx="-67" cy="14" r="2.200" fill="#fff" opacity=".85" />
+                  <path
+                    d="M-86.500 3l4.200 3A11.500 13.500 0 0 1-62.500-1.200"
+                    fill="none"
+                    stroke="#4b2434"
+                    stroke-width="2.600"
+                    stroke-linecap="round"
+                  />
                 </g>
                 <g class="eye">
-                  <ellipse cx="-23" cy="2" rx="8.5" ry="10.5" />
-                  <circle cx="-26" cy="-2" r="3" fill="#fff" />
+                  <ellipse cx="-21" cy="8" rx="11.500" ry="13.500" fill="url(#iris)" />
+                  <circle cx="-25" cy="3" r="4.300" fill="#fff" />
+                  <circle cx="-17" cy="14" r="2.200" fill="#fff" opacity=".85" />
+                  <path
+                    d="M-5.500 3l-4.200 3A11.500 13.500 0 0 0-29.500-1.200"
+                    fill="none"
+                    stroke="#4b2434"
+                    stroke-width="2.600"
+                    stroke-linecap="round"
+                  />
                 </g>
               </g>
-              <g fill="none" stroke="#5a1230" stroke-width="4" stroke-linecap="round">
-                <path id="sleepE" d="M-78 3q9 8 18 0M-32 3q9 8 18 0" />
-                <path id="happyE" d="M-78 5q9-11 18 0M-32 5q9-11 18 0" />
-                <path stroke-width="3" d="M-55 19q4.500 6 9 0q4.500 6 9 0" />
+              <g fill="none" stroke="#6b3a4b" stroke-width="3.200" stroke-linecap="round">
+                <path id="sleepE" d="M-82 9q11 9 22 0M-82 9l-4-2M-32 9q11 9 22 0M-10 9l4-2" />
+                <path id="happyE" d="M-82 12q11-14 22 0M-32 12q11-14 22 0" />
+                <path stroke-width="2.400" d="M-55 25q4.500 6 9 0q4.500 6 9 0" />
               </g>
-              <ellipse id="yawn" cx="-46" cy="27" rx="10" ry="12" fill="#a3205a" />
-              <path d="M-50 13h8l-4 5z" fill="#e0467c" />
-              <ellipse class="cheek" cx="-86" cy="18" rx="9" ry="5.500" fill="#f7a9bd" />
-              <ellipse class="cheek" cx="-6" cy="18" rx="9" ry="5.500" fill="#f7a9bd" />
+              <ellipse id="yawn" cx="-46" cy="33" rx="9" ry="11" fill="#b55a76" />
+              <path
+                d="M-50.500 18.500C-50.500 16.500-41.500 16.500-41.500 18.500C-41.500 21-44.500 24-46 24C-47.500 24-50.500 21-50.500 18.500z"
+                fill="#e58aa2"
+              />
             </g>
-            <g fill="#e0467c" transform="translate(46 98)">
-              <path d="M-92-44c-13-15-28-10-26 2s16 12 26-2zM-92-44c13-15 28-10 26 2s-16 12-26-2z" />
-              <circle cx="-92" cy="-44" r="5" fill="#a3205a" />
+            <g id="bow" transform="translate(-46 55)">
+              <path
+                d="M-4 4C-8 12-14 18-20 20L-13 21L-11 27C-5 22-1 14 1 6zM4 4C8 12 14 18 20 20L13 21L11 27C5 22 1 14-1 6z"
+                fill="#d0708f"
+              />
+              <path
+                d="M0 0C-8-13-27-17-30-8C-33 2-27 14-20 13C-12 12-5 6 0 0zM0 0C8-13 27-17 30-8C33 2 27 14 20 13C12 12 5 6 0 0z"
+                fill="#e58aa5"
+              />
+              <path
+                d="M-4 0C-12-5-20-7-25-5M-5 2C-12 3-18 6-21 8M4 0C12-5 20-7 25-5M5 2C12 3 18 6 21 8"
+                fill="none"
+                stroke="#cf6d8d"
+                stroke-width="1.800"
+                stroke-linecap="round"
+              />
+              <circle cy="3" r="8" fill="#fbdc96" stroke="#e2b25f" stroke-width="1.500" />
+              <path d="M-5 3h10M0 5v4" stroke="#c08f45" stroke-width="1.600" stroke-linecap="round" />
+              <circle cx="-2.500" cy="-.5" r="1.800" fill="#fff" />
             </g>
             <g id="zz" font-size="24">
               <text x="18" y="-46">z</text>
@@ -261,21 +341,21 @@
           <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
         </g>
         <g id="yarn" tabindex="0" role="button" aria-label="Ném cuộn len cho mèo">
-          <path id="thread" fill="none" stroke="#c9285f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="thread" fill="none" stroke="#bd4c73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
           <g id="ball">
             <circle r="38" fill="transparent" />
-            <circle r="28" fill="#e0467c" />
+            <circle r="28" fill="#dc6c90" />
             <g fill="none" stroke-width="3" stroke-linecap="round">
-              <path stroke="#ff9dbb" d="M-25-10Q-4-24 20-19M-27 1Q-2-14 26-9M-26 11Q0-3 28 1" />
-              <path stroke="#a3205a" d="M-14 23Q-4 4-9-26M-2 27Q9 6 3-27M11 25Q20 8 15-23" />
+              <path stroke="#f6b3c6" d="M-25-10Q-4-24 20-19M-27 1Q-2-14 26-9M-26 11Q0-3 28 1" />
+              <path stroke="#a4506f" d="M-14 23Q-4 4-9-26M-2 27Q9 6 3-27M11 25Q20 8 15-23" />
             </g>
           </g>
         </g>
         <g id="hearts"></g>
-        <g id="say" class="say" style="transform-origin: 1215px 490px">
-          <path d="M1204 473l11 15 11-15z" fill="#fffafb" />
+        <g id="say" class="say" style="transform-origin: 1223px 490px">
+          <path d="M1212 473l11 15 11-15z" fill="#fffafb" />
           <rect id="sayR" x="1110" y="424" width="210" height="52" rx="26" fill="#fffafb" />
-          <text id="sayT" x="1215" y="457" text-anchor="middle" font-size="20" fill="#5a1230"></text>
+          <text id="sayT" x="1223" y="457" text-anchor="middle" font-size="20" fill="#552a3b"></text>
         </g>
       </svg>
     </div>
@@ -285,24 +365,24 @@
         <h2>Về Su</h2>
         <div>
           <svg viewBox="0 0 276 276" aria-hidden="true">
-            <rect width="276" height="276" fill="#f7b4c6" />
+            <rect width="276" height="276" fill="#f9cdd8" />
             <path d="M62 276C48 190 54 62 138 58s92 130 78 218z" fill="#5f2a35" />
             <path d="M52 276c6-44 42-58 86-58s80 14 86 58z" fill="#fff6f8" />
             <path d="M118 190h40v36q-20 20-40 0z" fill="#f3c3ae" />
-            <path d="M104 226l34 26 34-26 14 12-34 38h-28l-34-38z" fill="#c9285f" />
+            <path d="M104 226l34 26 34-26 14 12-34 38h-28l-34-38z" fill="#bd4c73" />
             <ellipse cx="138" cy="146" rx="50" ry="56" fill="#fbd6c5" />
             <path d="M84 150c-2-58 24-76 54-76s58 20 54 76c-10-22-24-36-34-46-16 18-50 26-74 46z" fill="#5f2a35" />
             <path
               d="M108 152q9-9 18 0M150 152q9-9 18 0M128 176q10 9 20 0"
               fill="none"
-              stroke="#5a1230"
+              stroke="#552a3b"
               stroke-width="4"
               stroke-linecap="round"
             />
             <ellipse cx="106" cy="168" rx="9" ry="5.5" fill="#f59ab0" />
             <ellipse cx="170" cy="168" rx="9" ry="5.5" fill="#f59ab0" />
-            <path d="M186 82c-14-20-36-20-34-4s20 16 34 4zM186 82c14-20 36-20 34-4s-20 16-34 4z" fill="#e0467c" />
-            <circle cx="186" cy="82" r="7" fill="#b01f52" />
+            <path d="M186 82c-14-20-36-20-34-4s20 16 34 4zM186 82c14-20 36-20 34-4s-20 16-34 4z" fill="#dc6c90" />
+            <circle cx="186" cy="82" r="7" fill="#b04f72" />
           </svg>
           <dl>
             <dt>Tên</dt>
@@ -367,13 +447,13 @@
           </dl>
           <button class="stamp" type="button" aria-label="Đóng dấu lại">
             <svg viewBox="0 0 230 230" aria-hidden="true">
-              <g fill="none" stroke="#c9285f">
+              <g fill="none" stroke="#bd4c73">
                 <circle cx="115" cy="115" r="106" stroke-width="7" />
                 <circle cx="115" cy="115" r="70" stroke-width="3" />
               </g>
               <path id="ring" d="M32 115a83 83 0 1 1 166 0a83 83 0 1 1-166 0" fill="none" />
               <text textLength="500"><textPath href="#ring">ĐÃ THỤ LÝ ♥ HỒ SƠ CỦA SU ♥</textPath></text>
-              <path d="M115 156c-50-32-42-70-18-70 10 0 16 8 18 14 2-6 8-14 18-14 24 0 32 38-18 70z" fill="#c9285f" />
+              <path d="M115 156c-50-32-42-70-18-70 10 0 16 8 18 14 2-6 8-14 18-14 24 0 32 38-18 70z" fill="#bd4c73" />
             </svg>
           </button>
         </div>
@@ -392,36 +472,45 @@
         <div>
           <figure>
             <svg viewBox="0 0 120 120">
-              <rect width="120" height="120" fill="#ffe3b8" />
-              <path d="M82 52c24-4 26 30-2 32" fill="none" stroke="#c9285f" stroke-width="8" />
-              <path d="M24 42h62c2 38-10 58-31 58S22 80 24 42z" fill="#e0467c" />
-              <ellipse cx="55" cy="42" rx="31" ry="7" fill="#8f1f48" />
+              <rect width="120" height="120" fill="#fdebcd" />
+              <path d="M82 52c24-4 26 30-2 32" fill="none" stroke="#bd4c73" stroke-width="8" />
+              <path d="M24 42h62c2 38-10 58-31 58S22 80 24 42z" fill="#dc6c90" />
+              <ellipse cx="55" cy="42" rx="31" ry="7" fill="#8c3a58" />
             </svg>
             <figcaption>Trà</figcaption>
           </figure>
           <figure>
             <svg viewBox="0 0 120 120">
-              <rect width="120" height="120" fill="#f7b4c6" />
-              <path d="M26 62l2-40 28 18zM94 62l-2-40-28 18z" fill="#fff6f8" />
-              <ellipse cx="60" cy="70" rx="40" ry="33" fill="#fff6f8" />
-              <path
-                d="M38 68q7-8 14 0M68 68q7-8 14 0M54 82q3 5 6 0 3 5 6 0"
-                fill="none"
-                stroke="#5a1230"
-                stroke-width="3.500"
-                stroke-linecap="round"
-              />
-              <circle cx="34" cy="80" r="5" fill="#f7a9bd" />
-              <circle cx="86" cy="80" r="5" fill="#f7a9bd" />
+              <rect width="120" height="120" fill="#f9cdd8" />
+              <g transform="translate(92 66) scale(.7)">
+                <path d="M-101-6C-109-34-107-57-99-62C-93-66-70-52-58-40z" fill="#fffaf8" />
+                <path d="M9-6C17-34 15-57 7-62C1-66-22-52-34-40z" fill="#f8cfae" />
+                <path d="M-94-22C-99-38-98-49-95-51C-91-52-79-44-73-37zM2-22C7-38 6-49 3-51C-1-52-13-44-19-37z" fill="#f7c0cc" />
+                <path
+                  d="M-46-45C-9-45 16-22 16 7C16 13 19 17 23 19C17 21 13 24 11 28C2 45-20 53-46 53C-72 53-94 45-103 28C-105 24-109 21-115 19C-111 17-108 13-108 7C-108-22-83-45-46-45z"
+                  fill="#fffdfc"
+                />
+                <path d="M-30-43.600C-3-40 15-20 15.800 4C2 0-8-8-16-18C-24-27-29-34-30-43.600z" fill="#f8cfae" />
+                <path
+                  d="M-82 12q11-14 22 0M-32 12q11-14 22 0M-55 25q4.500 6 9 0q4.500 6 9 0"
+                  fill="none"
+                  stroke="#6b3a4b"
+                  stroke-width="3.200"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="-88" cy="25" rx="11" ry="6" fill="#f9c3d0" />
+                <ellipse cx="-4" cy="25" rx="11" ry="6" fill="#f9c3d0" />
+                <path d="M-50 18h8l-4 5z" fill="#e58aa2" />
+              </g>
             </svg>
             <figcaption>Mèo</figcaption>
           </figure>
           <figure>
             <svg viewBox="0 0 120 120">
               <rect width="120" height="120" fill="#fbd0da" />
-              <rect x="20" y="78" width="80" height="20" rx="4" fill="#8f1f48" />
-              <rect x="28" y="56" width="70" height="20" rx="4" fill="#ffd98a" />
-              <rect x="24" y="34" width="72" height="20" rx="4" fill="#c9285f" />
+              <rect x="20" y="78" width="80" height="20" rx="4" fill="#8c3a58" />
+              <rect x="28" y="56" width="70" height="20" rx="4" fill="#fbe0a8" />
+              <rect x="24" y="34" width="72" height="20" rx="4" fill="#bd4c73" />
             </svg>
             <figcaption>Đọc sách</figcaption>
           </figure>
@@ -455,25 +544,68 @@
       ><span id="toastT"></span>
     </div>
     <div id="cursor" aria-hidden="true">
-      <svg viewBox="0 0 60 60">
-        <g stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 10L27 30" stroke="#5a1230" stroke-width="17" />
-          <path d="M10 10L27 30" stroke="#fbc08f" stroke-width="12" />
-          <path d="M6 9l4 4M10 5l4 4" stroke="#5a1230" stroke-width="2" />
-          <g fill="#fbc08f" stroke="#5a1230" stroke-width="2.600">
-            <path d="M22 36l1-16 12 7zM56 36l-1-16-12 7z" />
-            <ellipse cx="39" cy="41" rx="19" ry="15.500" />
-          </g>
-          <path d="M39 27v6M33 28l1 5M45 28l-1 5" stroke="#d98a50" stroke-width="2.600" />
-          <g class="op" fill="#5a1230">
-            <ellipse cx="32" cy="40" rx="2.800" ry="3.600" />
-            <ellipse cx="46" cy="40" rx="2.800" ry="3.600" />
-          </g>
-          <path class="hp" d="M28 41q4-5 8 0M42 41q4-5 8 0" fill="none" stroke="#5a1230" stroke-width="2.600" />
-          <path d="M36 46q1.500 3 3 0 1.500 3 3 0" fill="none" stroke="#5a1230" stroke-width="2" />
-          <circle cx="27" cy="46" r="2.600" fill="#f48fab" />
-          <circle cx="51" cy="46" r="2.600" fill="#f48fab" />
+      <svg viewBox="0 0 80 80" stroke-linecap="round" stroke-linejoin="round">
+        <g class="ctail" fill="none">
+          <path d="M62 68C76 70 80 56 72 49" stroke="#b98a86" stroke-width="9" />
+          <path d="M62 68C76 70 80 56 72 49" stroke="#fde3cb" stroke-width="6" />
+          <path d="M75.500 57C75.500 54 74.500 51 72 49" stroke="#f3b98d" stroke-width="6" />
         </g>
+        <path
+          d="M44 52C56 48 68 56 67 68C66 75 60 77 52 76C44 75 38 66 44 52z"
+          fill="#fff1e3"
+          stroke="#b98a86"
+          stroke-width="1.700"
+        />
+        <path d="M12 12C15 23 23 31 34 38" stroke="#b98a86" stroke-width="15.400" />
+        <path d="M12 12C15 23 23 31 34 38" stroke="#fff1e3" stroke-width="12" />
+        <g fill="#f29db2">
+          <path
+            d="M14.500 11.800C17 13 17.600 16 15.800 17.600C14 19 11.300 17.800 11 15.400C10.800 13 12.500 11 14.500 11.800z"
+          />
+          <circle cx="8.600" cy="13.400" r="1.500" />
+          <circle cx="10.600" cy="9.400" r="1.500" />
+          <circle cx="14.800" cy="8.400" r="1.500" />
+        </g>
+        <path
+          d="M28 42C24 32 25 24 28 22C31 20 38 25 42 29zM66 42C70 32 69 24 66 22C63 20 56 25 52 29z"
+          fill="#f6c7a0"
+          stroke="#b98a86"
+          stroke-width="1.700"
+        />
+        <path
+          d="M30 34C28.500 30 29 27 30 26.500C31.500 26 34.500 28.500 36 30zM64 34C65.500 30 65 27 64 26.500C62.500 26 59.500 28.500 58 30z"
+          fill="#f7b3c2"
+        />
+        <path
+          d="M47 27C60 27 69 36 69 47C69 49.500 70.500 51 72 52C70 52.500 68.500 53.500 67.500 55C64 62 56 65 47 65C38 65 30 62 26.500 55C25.500 53.500 24 52.500 22 52C23.500 51 25 49.500 25 47C25 36 34 27 47 27z"
+          fill="#fff6ec"
+          stroke="#b98a86"
+          stroke-width="1.700"
+        />
+        <path
+          d="M41 28C42 32 43.500 34 45 35C45.700 33 46.300 31 47 29C47.700 31 48.300 33 49 35C50.500 34 52 32 53 28C49 26.800 45 26.800 41 28z"
+          fill="#f6c7a0"
+        />
+        <g class="op">
+          <ellipse cx="38" cy="47" rx="4.300" ry="5.200" fill="#4b2434" />
+          <ellipse cx="56" cy="47" rx="4.300" ry="5.200" fill="#4b2434" />
+          <g fill="#fff">
+            <circle cx="36.500" cy="45" r="1.700" />
+            <circle cx="54.500" cy="45" r="1.700" />
+            <circle cx="39.500" cy="49.500" r=".8" />
+            <circle cx="57.500" cy="49.500" r=".8" />
+          </g>
+        </g>
+        <path class="hp" d="M33.500 49q4.500-6 9 0M51.500 49q4.500-6 9 0" fill="none" stroke="#6b3a4b" stroke-width="2" />
+        <ellipse cx="32.500" cy="54" rx="4" ry="2.400" fill="#f8b4c3" opacity=".8" />
+        <ellipse cx="61.500" cy="54" rx="4" ry="2.400" fill="#f8b4c3" opacity=".8" />
+        <path d="M45.500 51.500h3l-1.500 1.800z" fill="#e58aa2" stroke="#e58aa2" />
+        <path d="M43.500 55q1.700 2.200 3.500 0 1.800 2.200 3.500 0" fill="none" stroke="#6b3a4b" stroke-width="1.400" />
+        <path
+          class="hp"
+          d="M24 7c-6-4-5-9-2.300-9 1.400 0 2 1.100 2.300 2 .3-.9.900-2 2.300-2 2.700 0 3.700 5-2.300 9z"
+          fill="#ee86a3"
+        />
       </svg>
     </div>
     <script src="main.js"></script>

@@ -4,7 +4,7 @@ const cat = $('#cat');
 const cursor = $('#cursor');
 
 // Toạ độ đầu mèo trong viewBox của #scene
-const CAT_HEAD = { x: 1215, y: 632 };
+const CAT_HEAD = { x: 1223, y: 639 };
 
 // Điền link vào đây, ví dụ facebook: 'https://facebook.com/ten-cua-su'. Để trống thì mèo báo chưa có link.
 const SOCIALS = {
@@ -20,20 +20,20 @@ const HINT = 'Em giấu 5 dấu chân đó!';
 /* ---------- Đồ vật lặp lại: cờ, sách, nhãn ---------- */
 
 $('#flags').innerHTML = [
-  [738, 62, '#e0467c'],
+  [738, 62, '#dc6c90'],
   [788, 84, '#fff6f8'],
-  [838, 94, '#ffd98a'],
-  [888, 90, '#e0467c'],
+  [838, 94, '#fbe0a8'],
+  [888, 90, '#dc6c90'],
   [934, 76, '#fff6f8'],
 ]
   .map(([x, y, fill]) => `<path class="flag" d="M${x - 18} ${y - 2}h36l-18 36z" fill="${fill}"/>`)
   .join('');
 
 $('#bk').innerHTML = [
-  [118, 210, 54, '#8f1f48', '#fff6f8', 'Hiến pháp'],
-  [174, 240, 58, '#c9285f', '#fff6f8', 'Dân sự'],
-  [234, 222, 50, '#fff6f8', '#5a1230', 'Hình sự'],
-  [286, 250, 60, '#ffd98a', '#5a1230', 'Lao động'],
+  [118, 210, 54, '#8c3a58', '#fff6f8', 'Hiến pháp'],
+  [174, 240, 58, '#bd4c73', '#fff6f8', 'Dân sự'],
+  [234, 222, 50, '#fff6f8', '#552a3b', 'Hình sự'],
+  [286, 250, 60, '#fbe0a8', '#552a3b', 'Lao động'],
 ]
   .map(
     ([x, height, width, fill, ink, title]) => `
@@ -89,7 +89,7 @@ function beHappy(x, y) {
 
   const heart = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   heart.setAttribute('transform', `translate(${x} ${y})`);
-  heart.innerHTML = '<path class="heart" d="M0 14c-22-15-18-32-8-32 5 0 7 4 8 7 1-3 3-7 8-7 10 0 14 17-8 32z" fill="#e0467c"/>';
+  heart.innerHTML = '<path class="heart" d="M0 14c-22-15-18-32-8-32 5 0 7 4 8 7 1-3 3-7 8-7 10 0 14 17-8 32z" fill="#dc6c90"/>';
   $('#hearts').append(heart);
   setTimeout(() => heart.remove(), 1300);
 }
@@ -122,7 +122,7 @@ const toScene = (event) => new DOMPoint(event.clientX, event.clientY).matrixTran
 /* ---------- Con trỏ mèo ---------- */
 
 addEventListener('pointermove', (event) => {
-  cursor.style.transform = `translate(${event.clientX - 4}px, ${event.clientY - 4}px)`;
+  cursor.style.transform = `translate(${event.clientX - 5}px, ${event.clientY - 5}px)`;
   cursor.classList.toggle('in', event.pointerType === 'mouse');
   cursor.classList.toggle('hot', Boolean(event.target.closest('.hot, .print, #yarn, a, button')));
 

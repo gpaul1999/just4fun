@@ -21,7 +21,7 @@
   position: fixed;
   inset: 0;
   z-index: 2;
-  background: #240c1f;
+  background: #2a1a28;
   opacity: 0.9;
 }
 .lit #dark {
@@ -157,7 +157,7 @@ nav {
   pointer-events: none;
 }
 #yarn:focus-visible circle:nth-of-type(2) {
-  stroke: #5a1230;
+  stroke: #552a3b;
   stroke-width: 5;
 }
 .print {
@@ -197,10 +197,10 @@ button.print {
   padding: 9px;
   border: 0;
   background: none;
-  fill: #5a1230;
+  fill: #552a3b;
 }
 button.print.found {
-  fill: #e0467c;
+  fill: #dc6c90;
 }
 #toast {
   position: fixed;
@@ -213,10 +213,10 @@ button.print.found {
   padding: 0.7rem 1.2rem;
   border-radius: 99px;
   background: #fffafb;
-  color: #5a1230;
+  color: #552a3b;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 14px 30px -12px rgba(90, 18, 48, 0.6);
+  box-shadow: 0 14px 30px -12px rgba(85, 42, 59, 0.6);
   visibility: hidden;
   transform: translate(-50%, -5rem);
   transition: 0.4s var(--ease);
@@ -232,10 +232,10 @@ button.print.found {
 #paws svg {
   width: 20px;
   height: 20px;
-  fill: #f0cdd7;
+  fill: #f3dbe1;
 }
 #paws svg.found {
-  fill: #e0467c;
+  fill: #dc6c90;
 }
 
 /* ---------- Thẻ nội dung ---------- */
@@ -249,8 +249,8 @@ button.print.found {
   gap: 1.5rem;
   padding: 1rem;
   overflow: hidden auto;
-  color: #5a1230;
-  background: rgba(90, 18, 48, 0.45);
+  color: #552a3b;
+  background: rgba(168, 92, 118, 0.42);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -298,7 +298,7 @@ button.print.found {
   font:
     600 1rem 'Be Vietnam Pro',
     sans-serif;
-  color: #5a1230;
+  color: #552a3b;
   background: #fffafb;
   transition: transform 0.3s var(--ease);
 }
@@ -310,10 +310,10 @@ button.print.found {
 }
 .bar #close {
   color: #fff6f8;
-  background: #bd2c60;
+  background: #b5446b;
 }
 #card button:focus-visible {
-  outline: 3px solid #ffd98a;
+  outline: 3px solid #fbe0a8;
   outline-offset: 3px;
 }
 #card:not([data-open='hoc']) :is(#prev, #next) {
@@ -341,7 +341,7 @@ dd {
 .idcard h2 {
   padding: 0.9rem 1.6rem;
   color: #fff6f8;
-  background: #c9285f;
+  background: #bd4c73;
 }
 .idcard > div {
   display: flex;
@@ -406,7 +406,7 @@ dd {
   place-content: center;
   text-align: center;
   color: #fff6f8;
-  background: linear-gradient(90deg, #8f1f48 7%, #c9285f 7%);
+  background: linear-gradient(90deg, #8c3a58 7%, #bd4c73 7%);
 }
 
 /* Phiên toà giả định: hồ sơ */
@@ -415,7 +415,7 @@ dd {
   margin-top: 2.6rem;
   padding: 0.9rem;
   border-radius: 0 16px 16px 16px;
-  background: #e9799a;
+  background: #efabbc;
   perspective: 1600px;
 }
 .folder .tab {
@@ -427,7 +427,7 @@ dd {
   font:
     700 1.05rem/1.4 Mali,
     cursive;
-  background: #e9799a;
+  background: #efabbc;
 }
 .sheet {
   position: relative;
@@ -454,7 +454,7 @@ dd {
   position: absolute;
   inset: 0;
   border-radius: 0 16px 16px 16px;
-  background: #f4a3b9;
+  background: #f6c3cf;
   transform-origin: 0 50%;
   opacity: 0;
   pointer-events: none;
@@ -491,7 +491,7 @@ dd {
 }
 .stamp text {
   font: 700 24px Mali;
-  fill: #c9285f;
+  fill: #bd4c73;
 }
 .show .stamp {
   animation: stamp 0.35s 1.05s cubic-bezier(0.6, 0, 0.9, 0.4) both;
@@ -550,8 +550,11 @@ dd {
   text-align: center;
 }
 .photos h2 {
-  color: #fff6f8;
-  margin-bottom: 1.6rem;
+  width: fit-content;
+  margin: 0 auto 1.8rem;
+  padding: 0.3rem 1.4rem;
+  border-radius: 99px;
+  background: #fffafb;
 }
 .photos > div {
   display: flex;
@@ -561,7 +564,7 @@ figure {
   margin: 0 -0.5rem;
   padding: 0.7rem 0.7rem 0.6rem;
   background: #fffafb;
-  box-shadow: 0 18px 34px -14px rgba(90, 18, 48, 0.7);
+  box-shadow: 0 18px 34px -14px rgba(85, 42, 59, 0.7);
   font:
     600 1.1rem/1.5 Mali,
     cursive;
@@ -604,7 +607,7 @@ figure:hover {
   padding: clamp(1.5rem, 6vw, 2.6rem);
   border-radius: 8px;
   background:
-    linear-gradient(135deg, #e0467c 25%, transparent 25% 50%, #e0467c 50% 75%, transparent 75%) 0 0 / 24px 10px repeat-x,
+    linear-gradient(135deg, #dc6c90 25%, transparent 25% 50%, #dc6c90 50% 75%, transparent 75%) 0 0 / 24px 10px repeat-x,
     #fffafb;
 }
 .letter p {
@@ -616,7 +619,7 @@ figure:hover {
   font:
     700 2rem/1.2 Mali,
     cursive;
-  color: #c9285f;
+  color: #bd4c73;
 }
 
 @media (max-width: 480px) {
