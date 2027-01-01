@@ -1,4 +1,4 @@
-// Cuộn len: kéo, ném, nảy trên mặt bàn. Lăn tới gần thì mèo vồ, hất ra tối đa 4 lần rồi nghỉ.
+// Cuộn len: kéo, ném, nảy trên mặt bàn. Lăn tới gần thì mèo vồ, đánh ngẫu nhiên 1-5 lần rồi hất bay đi.
 {
   const RADIUS = 28;
   const FLOOR = 766 - RADIUS;
@@ -16,7 +16,8 @@
   let grab = null;
   let running = false;
   let still = 0;
-  let bats = 0;
+  let bats = 0; // số lần mèo còn đánh trước khi hất bóng bay đi
+  const rollBats = () => 1 + Math.floor(Math.random() * 5);
   let nextBat = 0;
 
   function draw() {
@@ -98,7 +99,7 @@
     pounce();
     setTimeout(() => {
       if (held) return;
-      // Ba lần đầu tung hứng tại chỗ, lần cuối hất trả ra giữa bàn
+      // Còn lượt thì tung hứng tại chỗ, lần cuối hất trả ra giữa bàn
       ball.vx = bats > 0 ? (1130 - ball.x) / 40 : -(8 + Math.random() * 4);
       ball.vy = -(9 + Math.random() * 4);
       if (bats === 0) {
@@ -147,7 +148,7 @@
   }
 
   function toss() {
-    bats = 4;
+    bats = rollBats();
     const gap = 1150 - ball.x;
     ball.vy = -13;
     ball.vx = Math.max(-16, Math.min(16, gap / 45));
@@ -184,7 +185,7 @@
       held = false;
       if (dragged < 8) return toss(); // chạm nhẹ: tung về phía mèo
       if (event.timeStamp - grab.time > 90) ball.vx = ball.vy = 0; // dừng tay rồi mới thả
-      bats = 4;
+      bats = rollBats();
       ball.vx = Math.max(-24, Math.min(24, ball.vx));
       ball.vy = Math.max(-24, Math.min(24, ball.vy));
     });

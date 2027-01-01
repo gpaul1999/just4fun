@@ -19,14 +19,38 @@ const HINT = 'Em giấu 5 dấu chân đó!';
 
 /* ---------- Đồ vật lặp lại: cờ, sách, nhãn ---------- */
 
+// Cờ vải treo dọc theo sợi dây, mỗi lá một hoạ tiết
+const PATTERNS = {
+  heart: '<path d="M0 24c-13-9-11-19-5-19 3 0 4.500 2.300 5 4 .5-1.700 2-4 5-4 6 0 8 10-5 19z" fill="#fff7f8"/>',
+  dots: '<g fill="#eaa0b4"><circle cx="-9" cy="9" r="2.400"/><circle cx="0" cy="9" r="2.400"/><circle cx="9" cy="9" r="2.400"/><circle cx="-4.500" cy="17" r="2.400"/><circle cx="4.500" cy="17" r="2.400"/><circle cx="0" cy="25" r="2.400"/></g>',
+  flower:
+    '<g fill="#fff7f8"><circle cx="0" cy="8" r="4"/><circle cx="5.700" cy="12" r="4"/><circle cx="3.500" cy="18.500" r="4"/><circle cx="-3.500" cy="18.500" r="4"/><circle cx="-5.700" cy="12" r="4"/></g><circle cx="0" cy="13.500" r="3" fill="#e58aa5"/>',
+};
+const onRope = (t) => ({
+  x: (1 - t) ** 2 * 690 + 2 * t * (1 - t) * 826 + t * t * 956,
+  y: (1 - t) ** 2 * 38 + 2 * t * (1 - t) * 136 + t * t * 58,
+  tilt: (Math.atan2((1 - t) * 98 - t * 78, (1 - t) * 136 + t * 130) * 180) / Math.PI,
+});
 $('#flags').innerHTML = [
-  [738, 62, '#dc6c90'],
-  [788, 84, '#fff6f8'],
-  [838, 94, '#fbe0a8'],
-  [888, 90, '#dc6c90'],
-  [934, 76, '#fff6f8'],
+  [0.17, '#e48ba5', 'heart'],
+  [0.34, '#fff7f8', 'dots'],
+  [0.51, '#f8d9a0', 'flower'],
+  [0.68, '#fff7f8', 'dots'],
+  [0.85, '#e48ba5', 'heart'],
 ]
-  .map(([x, y, fill]) => `<path class="flag" d="M${x - 18} ${y - 2}h36l-18 36z" fill="${fill}"/>`)
+  .map(([t, fill, pattern], i) => {
+    const { x, y, tilt } = onRope(t);
+    const bead = onRope(t + 0.085);
+    return `
+      <g transform="translate(${x} ${y}) rotate(${tilt * 0.6})">
+        <g class="flag" style="animation-delay:${-0.55 * i}s">
+          <path d="M-17 2C-6 5 6 5 17 2C13 17 7 29 0 38C-7 29-13 17-17 2z" fill="${fill}" stroke="${fill}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M-15 3C-11 17-6 27 0 35C6 27 11 17 15 3" fill="none" stroke="#b9647f" stroke-width="1.300" stroke-dasharray="3 3" stroke-linecap="round" opacity=".55"/>
+          ${PATTERNS[pattern]}
+        </g>
+      </g>
+      ${i < 4 ? `<circle cx="${bead.x}" cy="${bead.y + 2}" r="5.500" fill="#fbe3ea" stroke="#e7a9ba" stroke-width="1.300"/>` : ''}`;
+  })
   .join('');
 
 $('#bk').innerHTML = [

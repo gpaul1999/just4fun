@@ -5,3 +5,4 @@
 - 2027-01-01: `portfolio-luat/`: thay tên và trường thật, thêm lịch treo tường mở thẻ "Về Su", thêm 4 link mạng xã hội (đang để trống trong `SOCIALS`).
 - 2027-01-01: `portfolio-luat/`: màn mở đầu (đèn bật, mèo vươn vai, tên hiện ra), cuộn len ném được cho mèo vồ, mỗi thẻ mở một kiểu (sách lật, hồ sơ đóng dấu...), trò tìm 5 dấu chân. Lời nhắn và sở thích là chữ tạm.
 - 2027-01-01: `portfolio-luat/`: hạ độ đậm của màu hồng (cả ngày lẫn đêm), vẽ lại mèo trên bàn và con trỏ mèo.
+- 2027-01-01: `portfolio-luat/`: vẽ lại rèm (nếp gấp, bèo, nơ buộc), dây cờ và búa; mèo đánh bóng ngẫu nhiên 1-5 lần; đổi "Về Su" thành "Su nè", mèo tên Khoai.

@@ -12,7 +12,7 @@
     <header>
       <h1>Góc học luật<br />của Cẩm Tiên</h1>
       <p>Mình là Nguyễn Thanh Cẩm Tiên, cứ gọi Su nhé. Mình học luật ở Đại học Cần Thơ.</p>
-      <p>Bấm vào đồ trong phòng để xem, và nhớ vuốt mèo.</p>
+      <p>Đồ trong phòng của mình nè, đọc để hiểu thêm về mình nha, và nhớ vuốt ve bé Khoai của mình nữa nhó.</p>
     </header>
     <!-- Đường link điền trong SOCIALS ở đầu main.js. Icon: Phosphor (MIT) -->
     <nav aria-label="Mạng xã hội">
@@ -51,6 +51,39 @@
           <clipPath id="back">
             <path d="M-86 82C-104 44-90 6-48-4C-16-12 32-14 64 10C92 32 102 62 95 75C92 82 86 82 78 82z" />
           </clipPath>
+          <linearGradient id="cloth">
+            <stop stop-color="#8c3a58" stop-opacity=".12" />
+            <stop offset=".3" stop-color="#fff" stop-opacity=".22" />
+            <stop offset=".62" stop-color="#8c3a58" stop-opacity=".05" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".25" />
+          </linearGradient>
+          <linearGradient id="pole" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#e3a3b5" />
+            <stop offset="1" stop-color="#b9647f" />
+          </linearGradient>
+          <linearGradient id="barrel">
+            <stop stop-color="#b9607f" />
+            <stop offset=".3" stop-color="#eeaabd" />
+            <stop offset=".62" stop-color="#d47f9a" />
+            <stop offset="1" stop-color="#a9516f" />
+          </linearGradient>
+          <linearGradient id="capg">
+            <stop stop-color="#a04b69" />
+            <stop offset=".3" stop-color="#dc8aa4" />
+            <stop offset=".65" stop-color="#bd6482" />
+            <stop offset="1" stop-color="#93425f" />
+          </linearGradient>
+          <linearGradient id="gold">
+            <stop stop-color="#dfb063" />
+            <stop offset=".32" stop-color="#fdeab8" />
+            <stop offset=".65" stop-color="#eec479" />
+            <stop offset="1" stop-color="#cf9c50" />
+          </linearGradient>
+          <linearGradient id="grip" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#eeaabd" />
+            <stop offset=".5" stop-color="#cf7793" />
+            <stop offset="1" stop-color="#a9516f" />
+          </linearGradient>
           <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
             <stop offset=".35" stop-color="#fffdfc" />
             <stop offset="1" stop-color="#fae6e8" />
@@ -90,9 +123,130 @@
           </g>
           <path d="M1169 88h12v312h-12zM1028 252h294v12h-294z" fill="#fff6f8" />
           <rect x="990" y="394" width="370" height="18" rx="9" fill="#fff6f8" />
-          <path class="cur" d="M1000 70c-30 110-26 226 6 324 34-90 60-200 60-324z" style="fill: var(--curtain)" />
-          <path class="cur" d="M1350 70c30 110 26 226-6 324-34-90-60-200-60-324z" style="fill: var(--curtain)" />
-          <rect x="970" y="56" width="410" height="16" rx="8" fill="#a4506f" />
+          <g class="cur">
+            <g id="drape">
+              <g class="hem">
+                <path
+                  class="v"
+                  d="M986 280Q1006 290 1026 280C1040 316 1047 356 1046 394C1037 402 1030 393 1020 400C1011 406 1004 394 994 400C984 406 976 396 966 396C965 356 972 316 986 280z"
+                  style="fill: var(--curtain)"
+                />
+                <path
+                  d="M986 280Q1006 290 1026 280C1040 316 1047 356 1046 394C1037 402 1030 393 1020 400C1011 406 1004 394 994 400C984 406 976 396 966 396C965 356 972 316 986 280z"
+                  fill="url(#cloth)"
+                />
+                <g fill="none" stroke-linecap="round" stroke-width="5">
+                  <path
+                    d="M996 290C988 322 984 356 983 390M1008 292C1009 326 1010 358 1008 390M1017 290C1026 320 1031 354 1032 388"
+                    stroke="#8c3a58"
+                    opacity=".13"
+                  />
+                  <path
+                    d="M1002 291C998 324 996 358 996 388M1013 291C1018 324 1020 356 1020 388"
+                    class="sheen"
+                    stroke="#fff"
+                    opacity=".3"
+                  />
+                </g>
+                <path
+                  d="M967 392C976 392 984 402 994 396C1004 390 1011 402 1020 396C1030 389 1037 398 1045 390"
+                  fill="none"
+                  stroke="#fff7f8"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  stroke-dasharray="0 7.500"
+                />
+              </g>
+              <path
+                class="v"
+                d="M970 66H1098C1096 150 1072 234 1026 284Q1006 292 986 284C974 220 968 140 970 66z"
+                style="fill: var(--curtain)"
+              />
+              <path d="M970 66H1098C1096 150 1072 234 1026 284Q1006 292 986 284C974 220 968 140 970 66z" fill="url(#cloth)" />
+              <g fill="none" stroke-linecap="round" stroke-width="6">
+                <path
+                  d="M987 88C986 156 990 224 997 276M1012 88C1012 156 1008 224 1004 278M1042 88C1040 156 1028 226 1010 278M1074 88C1068 156 1046 228 1016 278"
+                  stroke="#8c3a58"
+                  opacity=".12"
+                />
+                <path
+                  d="M998 88C998 156 999 224 1001 276M1026 88C1025 156 1018 224 1007 278M1058 88C1053 156 1036 228 1013 278"
+                  class="sheen"
+                  stroke="#fff"
+                  opacity=".28"
+                />
+              </g>
+              <path
+                d="M1096 104C1090 168 1066 238 1026 280"
+                fill="none"
+                stroke="#fff7f8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="0 8"
+              />
+              <path d="M983 276Q1006 290 1029 276L1027 290Q1006 302 985 290z" fill="#e58aa5" />
+              <g transform="translate(1006 286) scale(0.62)">
+                <path
+                  d="M-4 4C-8 14-15 24-22 30L-13 30L-9 37C-3 27 0 15 1 6zM4 4C8 14 15 24 22 30L13 30L9 37C3 27 0 15-1 6z"
+                  fill="#cf6d8d"
+                />
+                <path
+                  d="M0 0C-8-13-27-17-30-8C-33 2-27 14-20 13C-12 12-5 6 0 0zM0 0C8-13 27-17 30-8C33 2 27 14 20 13C12 12 5 6 0 0z"
+                  fill="#e58aa5"
+                />
+                <path
+                  d="M-5-1C-12-5-20-7-25-5M-5 3C-12 4-18 6-21 8M5-1C12-5 20-7 25-5M5 3C12 4 18 6 21 8"
+                  fill="none"
+                  stroke="#cf6d8d"
+                  stroke-width="1.800"
+                  stroke-linecap="round"
+                />
+                <rect x="-6.500" y="-6" width="13" height="13" rx="5" fill="#cf6d8d" />
+              </g>
+            </g>
+          </g>
+          <g transform="translate(2350 0) scale(-1 1)">
+            <g class="cur late"><use href="#drape" /></g>
+          </g>
+          <g class="valance">
+            <path
+              class="v"
+              d="M962 58H1388V92q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0z"
+              style="fill: var(--valance)"
+            />
+            <path
+              d="M1015.2 92C1010.2 82 1013.2 72 1010.2 62C1015.2 66 1018.2 66 1021.2 62C1017.2 72 1020.2 82 1015.2 92zM1068.5 92C1063.5 82 1066.5 72 1063.5 62C1068.5 66 1071.5 66 1074.5 62C1070.5 72 1073.5 82 1068.5 92zM1121.8 92C1116.8 82 1119.8 72 1116.8 62C1121.8 66 1124.8 66 1127.8 62C1123.8 72 1126.8 82 1121.8 92zM1175.0 92C1170.0 82 1173.0 72 1170.0 62C1175.0 66 1178.0 66 1181.0 62C1177.0 72 1180.0 82 1175.0 92zM1228.2 92C1223.2 82 1226.2 72 1223.2 62C1228.2 66 1231.2 66 1234.2 62C1230.2 72 1233.2 82 1228.2 92zM1281.5 92C1276.5 82 1279.5 72 1276.5 62C1281.5 66 1284.5 66 1287.5 62C1283.5 72 1286.5 82 1281.5 92zM1334.8 92C1329.8 82 1332.8 72 1329.8 62C1334.8 66 1337.8 66 1340.8 62C1336.8 72 1339.8 82 1334.8 92zM978.0 63C979.0 74 976.0 84 974.0 96C973.0 84 975.0 74 978.0 63zM1000.3 63C1001.3 74 1002.3 84 1004.3 96C999.3 84 997.3 74 1000.3 63zM1031.2 63C1032.2 74 1029.2 84 1027.2 96C1026.2 84 1028.2 74 1031.2 63zM1053.6 63C1054.6 74 1055.6 84 1057.6 96C1052.6 84 1050.6 74 1053.6 63zM1084.5 63C1085.5 74 1082.5 84 1080.5 96C1079.5 84 1081.5 74 1084.5 63zM1106.8 63C1107.8 74 1108.8 84 1110.8 96C1105.8 84 1103.8 74 1106.8 63zM1137.7 63C1138.7 74 1135.7 84 1133.7 96C1132.7 84 1134.7 74 1137.7 63zM1160.1 63C1161.1 74 1162.1 84 1164.1 96C1159.1 84 1157.1 74 1160.1 63zM1191.0 63C1192.0 74 1189.0 84 1187.0 96C1186.0 84 1188.0 74 1191.0 63zM1213.3 63C1214.3 74 1215.3 84 1217.3 96C1212.3 84 1210.3 74 1213.3 63zM1244.2 63C1245.2 74 1242.2 84 1240.2 96C1239.2 84 1241.2 74 1244.2 63zM1266.6 63C1267.6 74 1268.6 84 1270.6 96C1265.6 84 1263.6 74 1266.6 63zM1297.5 63C1298.5 74 1295.5 84 1293.5 96C1292.5 84 1294.5 74 1297.5 63zM1319.8 63C1320.8 74 1321.8 84 1323.8 96C1318.8 84 1316.8 74 1319.8 63zM1350.7 63C1351.7 74 1348.7 84 1346.7 96C1345.7 84 1347.7 74 1350.7 63zM1373.1 63C1374.1 74 1375.1 84 1377.1 96C1372.1 84 1370.1 74 1373.1 63z"
+              fill="#8c3a58"
+              opacity=".13"
+            />
+            <g class="sheen" fill="#fff" opacity=".2">
+              <ellipse cx="988.6" cy="86" rx="9" ry="17" />
+              <ellipse cx="1041.9" cy="86" rx="9" ry="17" />
+              <ellipse cx="1095.1" cy="86" rx="9" ry="17" />
+              <ellipse cx="1148.4" cy="86" rx="9" ry="17" />
+              <ellipse cx="1201.6" cy="86" rx="9" ry="17" />
+              <ellipse cx="1254.9" cy="86" rx="9" ry="17" />
+              <ellipse cx="1308.1" cy="86" rx="9" ry="17" />
+              <ellipse cx="1361.4" cy="86" rx="9" ry="17" />
+            </g>
+            <path
+              d="M1388 92q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0q-26.62 30 -53.25 0"
+              fill="none"
+              stroke="#fff7f8"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-dasharray="0 8.500"
+            />
+          </g>
+          <rect x="956" y="50" width="438" height="13" rx="6.500" fill="url(#pole)" />
+          <g fill="#f3cf8a" stroke="#ddb067" stroke-width="1.500">
+            <circle cx="954" cy="56.500" r="10" />
+            <circle cx="1396" cy="56.500" r="10" />
+          </g>
+          <g fill="#fff" opacity=".8">
+            <circle cx="951" cy="53" r="2.600" />
+            <circle cx="1393" cy="53" r="2.600" />
+          </g>
         </g>
         <g class="print" transform="translate(1012 236) rotate(-14)" tabindex="0" role="button" aria-label="Dấu chân mèo">
           <circle r="30" fill="transparent" />
@@ -110,19 +264,68 @@
           <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
           <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
         </g>
-        <path d="M700 40Q830 130 970 64" fill="none" stroke="#a4506f" stroke-width="3" />
+        <path d="M690 38Q826 136 956 58" fill="none" stroke="#dd9aae" stroke-width="5" stroke-linecap="round" />
+        <path
+          d="M690 38Q826 136 956 58"
+          fill="none"
+          stroke="#fdeef1"
+          stroke-width="2.200"
+          stroke-linecap="round"
+          stroke-dasharray="4 6"
+        />
         <g id="flags"></g>
-        <g id="calendar" class="hot" data-k="su" tabindex="0" role="button" aria-label="Về Su">
+        <g transform="translate(690 36) scale(0.72)">
+          <path
+            d="M-4 4C-8 14-15 24-22 30L-13 30L-9 37C-3 27 0 15 1 6zM4 4C8 14 15 24 22 30L13 30L9 37C3 27 0 15-1 6z"
+            fill="#cf6d8d"
+          />
+          <path
+            d="M0 0C-8-13-27-17-30-8C-33 2-27 14-20 13C-12 12-5 6 0 0zM0 0C8-13 27-17 30-8C33 2 27 14 20 13C12 12 5 6 0 0z"
+            fill="#e58aa5"
+          />
+          <path
+            d="M-5-1C-12-5-20-7-25-5M-5 3C-12 4-18 6-21 8M5-1C12-5 20-7 25-5M5 3C12 4 18 6 21 8"
+            fill="none"
+            stroke="#cf6d8d"
+            stroke-width="1.800"
+            stroke-linecap="round"
+          />
+          <rect x="-6.500" y="-6" width="13" height="13" rx="5" fill="#cf6d8d" />
+        </g>
+        <g id="calendar" class="hot" data-k="su" tabindex="0" role="button" aria-label="Su nè">
           <g class="page">
-            <path d="M800 222l-34 24h68z" fill="none" stroke="#a4506f" stroke-width="3" stroke-linejoin="round" />
-            <circle cx="800" cy="221" r="5" fill="#a4506f" />
+            <path
+              d="M764 247C770 232 784 224 800 221C816 224 830 232 836 247"
+              fill="none"
+              stroke="#dd9aae"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <g transform="translate(800 222) scale(0.5)">
+              <path
+                d="M-4 4C-8 14-15 24-22 30L-13 30L-9 37C-3 27 0 15 1 6zM4 4C8 14 15 24 22 30L13 30L9 37C3 27 0 15-1 6z"
+                fill="#cf6d8d"
+              />
+              <path
+                d="M0 0C-8-13-27-17-30-8C-33 2-27 14-20 13C-12 12-5 6 0 0zM0 0C8-13 27-17 30-8C33 2 27 14 20 13C12 12 5 6 0 0z"
+                fill="#e58aa5"
+              />
+              <path
+                d="M-5-1C-12-5-20-7-25-5M-5 3C-12 4-18 6-21 8M5-1C12-5 20-7 25-5M5 3C12 4 18 6 21 8"
+                fill="none"
+                stroke="#cf6d8d"
+                stroke-width="1.800"
+                stroke-linecap="round"
+              />
+              <rect x="-6.500" y="-6" width="13" height="13" rx="5" fill="#cf6d8d" />
+            </g>
             <rect x="738" y="244" width="124" height="130" rx="12" fill="#fffafb" />
             <path d="M738 280v-24a12 12 0 0 1 12-12h100a12 12 0 0 1 12 12v24z" fill="#bd4c73" />
             <text x="800" y="269" font-size="19" text-anchor="middle" fill="#fff6f8">Tháng 3</text>
             <text x="800" y="344" font-size="54" text-anchor="middle" fill="#552a3b">28</text>
             <path d="M842 368c-15-10-12-22-5-22 3 0 4 3 5 5 1-2 2-5 5-5 7 0 10 12-5 22z" fill="#dc6c90" />
           </g>
-          <g class="tag" data-t="Về Su" data-x="800" data-y="162" data-w="96"></g>
+          <g class="tag" data-t="Su nè" data-x="800" data-y="162" data-w="96"></g>
         </g>
         <rect class="v" x="-2000" y="720" width="5440" height="800" style="fill: var(--desk)" />
         <rect class="v" x="-2000" y="720" width="5440" height="22" style="fill: var(--edge)" />
@@ -155,20 +358,65 @@
             <ellipse class="ring" cx="500" cy="690" rx="120" ry="34" />
             <ellipse class="ring" cx="500" cy="690" rx="120" ry="34" />
           </g>
-          <ellipse cx="500" cy="722" rx="84" ry="17" fill="#8c3a58" />
-          <rect x="416" y="700" width="168" height="22" fill="#8c3a58" />
-          <ellipse cx="500" cy="700" rx="84" ry="17" fill="#b05a7a" />
-          <g transform="translate(500 642) rotate(-14)">
+          <ellipse cx="502" cy="735" rx="106" ry="9" fill="#a4506f" opacity=".2" />
+          <path d="M406 716C406 708 594 708 594 716V725C594 741 406 741 406 725z" fill="url(#capg)" />
+          <path d="M406 716C406 730 594 730 594 716" fill="none" stroke="url(#gold)" stroke-width="3.500" />
+          <ellipse cx="500" cy="715" rx="94" ry="11" fill="#dc94aa" />
+          <path d="M424 700V711C424 725 576 725 576 711V700z" fill="url(#barrel)" />
+          <ellipse cx="500" cy="700" rx="76" ry="11" fill="#eeb3c3" />
+          <ellipse cx="500" cy="700" rx="58" ry="7" fill="none" stroke="#fbe6c2" stroke-width="2.200" />
+          <g transform="translate(494 634) rotate(-14)">
             <g id="hammer">
-              <rect x="40" y="-9" width="172" height="18" rx="9" fill="#a4506f" />
-              <rect x="-62" y="-36" width="124" height="72" rx="12" fill="#bd4c73" />
-              <rect x="-74" y="-42" width="22" height="84" rx="9" fill="#8c3a58" />
-              <rect x="52" y="-42" width="22" height="84" rx="9" fill="#8c3a58" />
-              <rect x="-30" y="-36" width="9" height="72" fill="#fbe0a8" />
-              <rect x="20" y="-36" width="9" height="72" fill="#fbe0a8" />
+              <path
+                d="M24-7C48-10 62-6 84-5.500C118-5 136-9 160-9C164-9 166-11 170-11C190-11 210-9 210 0C210 9 190 11 170 11C166 11 164 9 160 9C136 9 118 5 84 5.500C62 6 48 10 24 7z"
+                fill="url(#grip)"
+              />
+              <path
+                d="M46-5C80-3 120-5 158-5.500M174-7C186-7 196-6 201-3"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.200"
+                stroke-linecap="round"
+                opacity=".55"
+              />
+              <rect x="161" y="-11.500" width="7" height="23" rx="3.500" fill="#f3cf8a" stroke="#ddb067" />
+              <rect x="31" y="-11" width="8" height="22" rx="4" fill="#f3cf8a" stroke="#ddb067" />
+              <path d="M-29-38C-35-14-35 14-29 38H29C35 14 35-14 29-38z" fill="url(#barrel)" />
+              <path d="M-32-52C-32-60 32-60 32-52L35-40C35-34-35-34-35-40z" fill="url(#capg)" />
+              <path d="M-32 52C-32 61 32 61 32 52L35 40C35 34-35 34-35 40z" fill="url(#capg)" />
+              <rect x="-33" y="-37" width="66" height="7" rx="3.500" fill="url(#gold)" />
+              <rect x="-33" y="30" width="66" height="7" rx="3.500" fill="url(#gold)" />
+              <ellipse cy="-54" rx="30" ry="5" fill="#e6a0b4" />
+              <path d="M0 14C-20 0-17-15-7.500-15C-3-15-1-12 0-9C1-12 3-15 7.500-15C17-15 20 0 0 14z" fill="#fff3ee" />
+              <path
+                d="M-20-24C-23-8-23 8-20 23"
+                fill="none"
+                stroke="#fff"
+                stroke-width="3.500"
+                stroke-linecap="round"
+                opacity=".5"
+              />
+              <g transform="translate(62 1) scale(0.62)">
+                <path
+                  d="M-4 4C-8 14-15 24-22 30L-13 30L-9 37C-3 27 0 15 1 6zM4 4C8 14 15 24 22 30L13 30L9 37C3 27 0 15-1 6z"
+                  fill="#f0b9c8"
+                />
+                <path
+                  d="M0 0C-8-13-27-17-30-8C-33 2-27 14-20 13C-12 12-5 6 0 0zM0 0C8-13 27-17 30-8C33 2 27 14 20 13C12 12 5 6 0 0z"
+                  fill="#fbe3ea"
+                />
+                <path
+                  d="M-5-1C-12-5-20-7-25-5M-5 3C-12 4-18 6-21 8M5-1C12-5 20-7 25-5M5 3C12 4 18 6 21 8"
+                  fill="none"
+                  stroke="#f0b9c8"
+                  stroke-width="1.800"
+                  stroke-linecap="round"
+                />
+                <rect x="-6.500" y="-6" width="13" height="13" rx="5" fill="#f0b9c8" />
+              </g>
             </g>
           </g>
-          <g class="tag" data-t="Phiên toà giả định" data-x="500" data-y="508" data-w="220"></g>
+          <g class="tag" data-t="Phiên toà giả định" data-x="500" data-y="492" data-w="220"></g>
         </g>
         <g id="laptop" class="hot" data-k="viet" tabindex="0" role="button" aria-label="Bài viết">
           <rect x="716" y="520" width="262" height="186" rx="14" fill="#fff6f8" />
@@ -201,7 +449,7 @@
           transform="translate(1272 635) scale(1.06)"
           tabindex="0"
           role="button"
-          aria-label="Vuốt mèo"
+          aria-label="Vuốt ve bé Khoai"
         >
           <g class="leap">
             <ellipse cx="2" cy="85" rx="106" ry="9" fill="#a4506f" opacity=".16" />
@@ -340,7 +588,7 @@
           <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
           <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
         </g>
-        <g id="yarn" tabindex="0" role="button" aria-label="Ném cuộn len cho mèo">
+        <g id="yarn" tabindex="0" role="button" aria-label="Ném cuộn len cho bé Khoai">
           <path id="thread" fill="none" stroke="#bd4c73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
           <g id="ball">
             <circle r="38" fill="transparent" />
@@ -361,8 +609,8 @@
     </div>
     <!-- Nội dung từng mục: sửa chữ trực tiếp ở đây -->
     <div id="card" role="dialog" aria-modal="true">
-      <section class="panel idcard" data-panel="su" aria-label="Về Su">
-        <h2>Về Su</h2>
+      <section class="panel idcard" data-panel="su" aria-label="Su nè">
+        <h2>Su nè</h2>
         <div>
           <svg viewBox="0 0 276 276" aria-hidden="true">
             <rect width="276" height="276" fill="#f9cdd8" />

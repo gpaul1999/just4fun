@@ -88,6 +88,7 @@
   --sky: #fdebcd;
   --hill: #f6c3cf;
   --curtain: #f3b5c4;
+  --valance: #f9ccd7;
   --ease: cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 body.night {
@@ -98,6 +99,7 @@ body.night {
   --sky: #352c55;
   --hill: #594468;
   --curtain: #90597a;
+  --valance: #a87493;
 }
 * {
   box-sizing: border-box;
@@ -123,7 +125,7 @@ header {
   z-index: 1;
   pointer-events: none;
   left: calc(50vw - var(--w) / 2 + var(--w) * 0.067);
-  top: max(1.5rem, calc(100dvh - var(--w) * 0.567));
+  top: max(1.5rem, calc(100dvh - var(--w) * 0.595));
 }
 h1 {
   font:
@@ -271,13 +273,13 @@ nav svg {
     transform: rotate(0);
   }
   14% {
-    transform: rotate(26deg);
+    transform: rotate(19deg);
   }
   26% {
     transform: rotate(-2deg);
   }
   46% {
-    transform: rotate(20deg);
+    transform: rotate(14deg);
   }
   62% {
     transform: rotate(-2deg);
@@ -346,9 +348,6 @@ nav svg {
   transform-origin: 50% 0;
   animation: sway 3.2s ease-in-out infinite alternate;
 }
-.flag:nth-of-type(even) {
-  animation-delay: -1.6s;
-}
 @keyframes sway {
   from {
     transform: rotate(-7deg);
@@ -358,17 +357,30 @@ nav svg {
   }
 }
 .cur {
-  transition: fill 0.8s;
-  transform-box: fill-box;
-  transform-origin: 50% 0;
+  transform-origin: 1034px 64px;
   animation: cur 6s ease-in-out infinite alternate;
+}
+.cur.late {
+  animation-delay: -2.5s;
 }
 @keyframes cur {
   from {
-    transform: skewX(-1.2deg);
+    transform: skewX(-0.8deg);
   }
   to {
-    transform: skewX(1.6deg);
+    transform: skewX(1.2deg);
+  }
+}
+.hem {
+  transform-origin: 1006px 284px;
+  animation: hem 3.8s ease-in-out infinite alternate;
+}
+@keyframes hem {
+  from {
+    transform: skewX(-4deg) scaleX(0.97);
+  }
+  to {
+    transform: skewX(5deg) scaleX(1.05);
   }
 }
 #sun,
@@ -661,15 +673,38 @@ button:focus-visible {
     opacity: 0.6;
   }
 }
-/* Màn thấp (điện thoại nhỏ hoặc xoay ngang): bỏ dòng hướng dẫn để chữ không đè lên hình */
-@media (max-height: 700px) and (max-aspect-ratio: 1/1), (max-height: 500px) {
-  header p + p {
-    display: none;
+/* Điện thoại nhỏ: thu chữ lại để không đè lên cửa sổ */
+@media (max-aspect-ratio: 1/1) and (max-width: 480px) {
+  header p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-top: 0.5em;
   }
 }
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  :root {
+    --w: calc(62dvh * 1.6);
+  }
+  header {
+    top: 1rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+  }
+  header p {
+    font-size: 0.85rem;
+  }
+}
+/* Điện thoại xoay ngang: chỉ đủ chỗ cho dòng giới thiệu đầu */
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
   header p {
     font-size: 0.75rem;
     line-height: 1.4;
   }
+  header p + p {
+    display: none;
+  }
+}
+.night .sheen {
+  opacity: 0.1;
 }
