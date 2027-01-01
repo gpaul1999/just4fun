@@ -22,7 +22,9 @@
       found.add(print);
       print.classList.add('found');
       const left = prints.length - found.size;
-      $('#toastT').textContent = left ? `Còn ${left} dấu chân nữa` : 'Đủ 5 dấu chân rồi!';
+      $('#toastT').textContent = left
+        ? L(`Còn ${left} dấu chân nữa`, `${left} more paw print${left > 1 ? 's' : ''} to find`)
+        : L('Đủ 5 dấu chân rồi!', 'All 5 paw prints found!');
       [...$('#paws').children].forEach((svg, i) => svg.classList.toggle('found', i < found.size));
       toast.classList.add('on');
       clearTimeout(toastTimer);

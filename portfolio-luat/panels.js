@@ -1,6 +1,6 @@
 // Thẻ nội dung: mỗi mục một kiểu mở (sách lật trang, hồ sơ đóng dấu, màn hình gõ chữ, ảnh xoè ra)
 const card = $('#card');
-const room = ['header', 'nav', '.scroll'].map($);
+const room = ['header', 'nav', '#lang', '.scroll'].map($);
 let opener = null;
 
 function openPanel(name, from) {

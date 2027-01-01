@@ -105,7 +105,7 @@
       if (bats === 0) {
         setTimeout(() => {
           beHappy(CAT_HEAD.x, CAT_HEAD.y - 60);
-          say('Khoai thắng kiện rồi!');
+          say(L('Khoai thắng kiện rồi!', 'Khoai wins the case!'));
         }, 500);
       }
     }, 190);

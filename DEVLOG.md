@@ -8,3 +8,4 @@
 - 2027-01-01: `portfolio-luat/`: vẽ lại rèm (nếp gấp, bèo, nơ buộc), dây cờ và búa; mèo đánh bóng ngẫu nhiên 1-5 lần; đổi "Về Su" thành "Su nè", mèo tên Khoai.
 - 2027-01-01: `portfolio-luat/`: Khoai đeo bảng tên và tự xưng tên, vẽ lại tách trà, chồng sách và cuốn sách Học vấn, hạ tone hồng thêm một nấc.
 - 2027-01-01: `portfolio-luat/`: vẽ lại đèn bàn (chụp xếp nếp, dây kéo trái tim), laptop thành MacBook, thẻ Bài viết kiểu cửa sổ macOS.
+- 2027-01-01: `portfolio-luat/`: thêm ô nổi chọn ngôn ngữ "Xin chào! / Hi!" và bản tiếng Anh cho toàn trang, nhớ lựa chọn lần trước.

@@ -14,17 +14,23 @@ const SOCIALS = {
   linkedin: '',
 };
 
+// Lời của Khoai: [tiếng Việt, English]
 const CAT_LINES = [
-  'Em là Khoai nè!',
-  'Khoai chào bạn nha!',
-  'Su ơi, Khoai đói!',
-  'Khoai phản đối!',
-  'Cho Khoai ngủ thêm xíu.',
-  'Khoai xin miếng cá.',
-  'Grừ grừ...',
+  ['Em là Khoai nè!', "I'm Khoai!"],
+  ['Khoai chào bạn nha!', 'Khoai says hello!'],
+  ['Su ơi, Khoai đói!', 'Su, Khoai is hungry!'],
+  ['Khoai phản đối!', 'Khoai objects!'],
+  ['Cho Khoai ngủ thêm xíu.', 'Five more minutes, please.'],
+  ['Khoai xin miếng cá.', 'Fish for Khoai?'],
+  ['Grừ grừ...', 'Purr purr...'],
 ];
-const HINT = 'Khoai giấu 5 dấu chân đó!';
-const PET_LINES = ['Em là Khoai nè!', 'Khoai thích lắm!', 'Vuốt Khoai nữa đi!', 'Grừ grừ...'];
+const HINT = ['Khoai giấu 5 dấu chân đó!', 'Khoai hid 5 paw prints!'];
+const PET_LINES = [
+  ['Em là Khoai nè!', "I'm Khoai!"],
+  ['Khoai thích lắm!', 'Khoai loves that!'],
+  ['Vuốt Khoai nữa đi!', 'More pats, please!'],
+  ['Grừ grừ...', 'Purr purr...'],
+];
 
 /* ---------- Đồ vật lặp lại: cờ, sách, nhãn ---------- */
 
@@ -70,13 +76,15 @@ const ORNAMENTS = {
   flower:
     '<circle cy="-6.500" r="4.200"/><circle cx="6.200" cy="-2" r="4.200"/><circle cx="3.800" cy="5.300" r="4.200"/><circle cx="-3.800" cy="5.300" r="4.200"/><circle cx="-6.200" cy="-2" r="4.200"/>',
 };
-$('#bk').innerHTML = [
-  [118, 210, 54, '#c49bac', '#fff3dc', 'star', 'Hiến pháp'],
-  [174, 240, 58, '#e6adbd', '#fff8f3', 'heart', 'Dân sự'],
-  [234, 222, 50, '#f8e6ea', '#d99aad', 'scales', 'Hình sự'],
-  [286, 250, 60, '#f6dfb2', '#c99a6b', 'flower', 'Lao động'],
-]
-  .map(([x, height, width, fill, trim, ornament, title]) => {
+const BOOKS = [
+  [118, 210, 54, '#c49bac', '#fff3dc', 'star', ['Hiến pháp', 'Constitution']],
+  [174, 240, 58, '#e6adbd', '#fff8f3', 'heart', ['Dân sự', 'Civil']],
+  [234, 222, 50, '#f8e6ea', '#d99aad', 'scales', ['Hình sự', 'Criminal']],
+  [286, 250, 60, '#f6dfb2', '#c99a6b', 'flower', ['Lao động', 'Labour']],
+];
+
+function drawBooks() {
+  $('#bk').innerHTML = BOOKS.map(([x, height, width, fill, trim, ornament, title]) => {
     const top = 720 - height;
     const middle = x + width / 2;
     const body = `M${x} 716V${top + 9}Q${x} ${top + 1} ${x + 8} ${top}Q${middle} ${top - 5} ${x + width - 8} ${top}Q${x + width} ${top + 1} ${x + width} ${top + 9}V716Q${x + width} 720 ${x + width - 4} 720H${x + 4}Q${x} 720 ${x} 716z`;
@@ -87,20 +95,29 @@ $('#bk').innerHTML = [
     <path d="${band(top + 15)}M${x + 1} ${top + 21}Q${middle} ${top + 25} ${x + width - 1} ${top + 21}${band(708)}${band(702)}" fill="none" stroke="${trim}" stroke-width="2.400"/>
     <g transform="translate(${middle} ${top + 46})" fill="${trim}" stroke="${trim}" stroke-width="0">${ORNAMENTS[ornament]}</g>
     <rect x="${middle - 16}" y="${top + 68}" width="32" height="${height - 94}" rx="9" fill="#fffaf5" stroke="${trim}" stroke-width="1.600"/>
-    <text transform="translate(${middle + 7} ${(top + 68 + 694) / 2}) rotate(-90)" text-anchor="middle" fill="#5f3a48" font-size="${height < 215 ? 20 : 21}">${title}</text>
+    <text transform="translate(${middle + 7} ${(top + 68 + 694) / 2}) rotate(-90)" text-anchor="middle" fill="#5f3a48" font-size="${L(height < 215 ? 20 : 21, title[1].length > 8 ? 17 : 21)}">${L(...title)}</text>
     <path d="${body}" fill="url(#spine)" pointer-events="none"/>
   </g>`;
-  })
-  .join('');
+  }).join('');
+}
 
-for (const tag of document.querySelectorAll('.tag')) {
-  const { t: label } = tag.dataset;
-  const [x, y, w] = [tag.dataset.x, tag.dataset.y, tag.dataset.w].map(Number);
-  tag.innerHTML = `
+function drawTags() {
+  for (const tag of document.querySelectorAll('.tag')) {
+    const label = L(tag.dataset.t, tag.dataset.enT);
+    const [x, y, w] = [tag.dataset.x, tag.dataset.y, L(tag.dataset.w, tag.dataset.enW)].map(Number);
+    tag.innerHTML = `
     <path d="M${x - 10} ${y + 42}l10 11 10-11z"/>
     <rect x="${x - w / 2}" y="${y}" width="${w}" height="44" rx="22"/>
     <text x="${x}" y="${y + 29}">${label}</text>`;
+  }
 }
+drawBooks();
+drawTags();
+document.addEventListener('langchange', () => {
+  drawBooks();
+  drawTags();
+  $('#say').classList.remove('on');
+});
 
 /* ---------- Mèo trên bàn: thức khi con trỏ lại gần, để yên 6 giây thì ngủ ---------- */
 
@@ -155,7 +172,7 @@ function meow() {
   beHappy(CAT_HEAD.x, CAT_HEAD.y - 60);
   cat.classList.add('meow');
   setTimeout(() => cat.classList.remove('meow'), 600);
-  say(meows === 2 ? HINT : CAT_LINES[next]);
+  say(L(...(meows === 2 ? HINT : CAT_LINES[next])));
 }
 
 function watch(point) {
@@ -169,6 +186,14 @@ function watch(point) {
   $('#look').style.transform = `translate(${dx * pull * 6}px, ${dy * pull * 5}px)`;
   $('#head').style.transform = `translate(${dx * pull * 3}px, ${dy * pull * 2}px) rotate(${dx * pull * 3}deg)`;
 }
+
+// Chọn ngôn ngữ xong thì Khoai chào theo
+document.addEventListener('greet', ({ detail }) => {
+  setTimeout(() => {
+    beHappy(CAT_HEAD.x, CAT_HEAD.y - 60);
+    say(detail === 'en' ? "Hi! I'm Khoai!" : 'Xin chào! Em là Khoai!');
+  }, 260);
+});
 
 const toScene = (event) => new DOMPoint(event.clientX, event.clientY).matrixTransform(scene.getScreenCTM().inverse());
 
@@ -186,7 +211,7 @@ addEventListener('pointermove', (event) => {
     if (petted > 170) {
       petted = 0;
       beHappy(point.x, point.y - 20);
-      if (pets++ % 3 === 0) say(PET_LINES[((pets - 1) / 3) % PET_LINES.length]);
+      if (pets++ % 3 === 0) say(L(...PET_LINES[((pets - 1) / 3) % PET_LINES.length]));
     }
   }
   lastPoint = point;
@@ -209,7 +234,7 @@ function activate(item) {
   item.classList.add('knock');
   setTimeout(() => {
     wake();
-    say('Khoai giật cả mình!');
+    say(L('Khoai giật cả mình!', 'You scared Khoai!'));
   }, 180);
   setTimeout(() => openPanel(item.dataset.k, item), 900);
 }
@@ -238,7 +263,7 @@ for (const link of document.querySelectorAll('[data-social]')) {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       wake();
-      say('Su chưa gắn link này.');
+      say(L('Su chưa gắn link này.', 'Su has not added this link yet.'));
     });
   }
 }

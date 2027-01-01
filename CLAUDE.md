@@ -76,7 +76,8 @@ Repo chứa nhiều trang web nhỏ, đẹp, cho vui. Mỗi web nằm trong mộ
 - `portfolio-luat/`: portfolio cho một bạn nữ ngành luật, tone hồng, dễ thương. HTML/CSS/JS thuần, mở `index.html` là chạy.
   Chủ trang: Nguyễn Thanh Cẩm Tiên (Su). Bé mèo trên bàn tên Khoai. Nội dung các thẻ còn là chữ tạm. Link mạng xã hội điền ở `SOCIALS` đầu `main.js`.
   Chữ trong các thẻ và lời nhắn của trò ẩn sửa trong `index.html` (khối `#card`). Không ghi năm sinh của Su vào repo (repo public).
-  `main.js` phòng + mèo, `panels.js` các thẻ, `yarn.js` cuộn len, `hunt.js` 5 dấu chân, `intro.js` màn mở đầu; nạp theo đúng thứ tự này. Con trỏ hình mèo là yêu cầu của user, giữ nguyên dù skill design khuyên tránh.
+  Hai ngôn ngữ: chữ Việt viết trong thẻ, chữ Anh ở `data-en` / `data-en-label` cùng thẻ; trong JS dùng `L(vi, en)`. Thêm chữ mới thì thêm cả hai.
+  `i18n.js` ngôn ngữ, `main.js` phòng + mèo, `panels.js` các thẻ, `yarn.js` cuộn len, `hunt.js` 5 dấu chân, `intro.js` màn mở đầu; nạp theo đúng thứ tự này. Con trỏ hình mèo là yêu cầu của user, giữ nguyên dù skill design khuyên tránh.
 
 `DEVLOG.md`: 1 dòng / task, xoá entry cũ hơn 7 ngày, quá 30 dòng thì nén thành dòng tóm tắt.
 

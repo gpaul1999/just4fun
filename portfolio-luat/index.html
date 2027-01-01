@@ -10,12 +10,16 @@
   </head>
   <body class="cat">
     <header>
-      <h1>Góc học luật<br />của Cẩm Tiên</h1>
-      <p>Mình là Nguyễn Thanh Cẩm Tiên, cứ gọi Su nhé. Mình học luật ở Đại học Cần Thơ.</p>
-      <p>Đồ trong phòng của mình nè, đọc để hiểu thêm về mình nha, và nhớ vuốt ve bé Khoai của mình nữa nhó.</p>
+      <h1 data-en="Cẩm Tiên's&lt;br&gt;law corner">Góc học luật<br />của Cẩm Tiên</h1>
+      <p data-en="I'm Nguyễn Thanh Cẩm Tiên, but just call me Su. I study law at Can Tho University.">
+        Mình là Nguyễn Thanh Cẩm Tiên, cứ gọi Su nhé. Mình học luật ở Đại học Cần Thơ.
+      </p>
+      <p data-en="This is my room! Look around to get to know me, and don't forget to pet my little Khoai.">
+        Đồ trong phòng của mình nè, đọc để hiểu thêm về mình nha, và nhớ vuốt ve bé Khoai của mình nữa nhó.
+      </p>
     </header>
     <!-- Đường link điền trong SOCIALS ở đầu main.js. Icon: Phosphor (MIT) -->
-    <nav aria-label="Mạng xã hội">
+    <nav aria-label="Mạng xã hội" data-en-label="Social media">
       <a data-social="facebook" href="#"
         ><svg viewBox="0 0 256 256" aria-hidden="true">
           <path
@@ -45,8 +49,19 @@
         ><span>LinkedIn</span></a
       >
     </nav>
+    <!-- Chọn ngôn ngữ. Chữ tiếng Anh nằm ở data-en ngay cạnh chữ tiếng Việt -->
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <span class="thumb" aria-hidden="true">
+        <svg viewBox="0 0 60 22">
+          <path class="fur" d="M4 22C3 12 5 3 9 2C13 1 21 9 25 16V22zM56 22C57 12 55 3 51 2C47 1 39 9 35 16V22z" />
+          <path class="in" d="M9 20C8 13 9 8 11 7.500C13 7 17 12 19 16V20zM51 20C52 13 51 8 49 7.500C47 7 43 12 41 16V20z" />
+        </svg>
+      </span>
+      <button type="button" data-lang="vi" lang="vi">Xin chào!</button>
+      <button type="button" data-lang="en" lang="en">Hi!</button>
+    </div>
     <div class="scroll">
-      <svg id="scene" viewBox="0 0 1440 900" role="group" aria-label="Bàn học">
+      <svg id="scene" viewBox="0 0 1440 900" role="group" aria-label="Bàn học" data-en-label="Study desk">
         <defs>
           <clipPath id="back">
             <path d="M-86 82C-104 44-90 6-48-4C-16-12 32-14 64 10C92 32 102 62 95 75C92 82 86 82 78 82z" />
@@ -143,7 +158,7 @@
             <rect x="1028" y="240" width="294" height="160" />
           </clipPath>
         </defs>
-        <g id="window" class="hot" tabindex="0" role="button" aria-label="Đổi ngày và đêm">
+        <g id="window" class="hot" tabindex="0" role="button" aria-label="Đổi ngày và đêm" data-en-label="Switch day and night">
           <path d="M1010 400V235a165 165 0 0 1 330 0V400z" fill="#fffafb" stroke="#f1d3da" stroke-width="2" />
           <g clip-path="url(#win)">
             <rect class="v" x="1028" y="88" width="294" height="312" style="fill: var(--sky)" />
@@ -286,7 +301,14 @@
             <circle cx="1393" cy="53" r="2.600" />
           </g>
         </g>
-        <g class="print" transform="translate(1012 236) rotate(-14)" tabindex="0" role="button" aria-label="Dấu chân mèo">
+        <g
+          class="print"
+          transform="translate(1012 236) rotate(-14)"
+          tabindex="0"
+          role="button"
+          aria-label="Dấu chân mèo"
+          data-en-label="Cat paw print"
+        >
           <circle r="30" fill="transparent" />
           <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
           <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
@@ -294,7 +316,14 @@
           <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
           <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
         </g>
-        <g class="print nightly" transform="translate(1106 286) rotate(16)" tabindex="0" role="button" aria-label="Dấu chân mèo">
+        <g
+          class="print nightly"
+          transform="translate(1106 286) rotate(16)"
+          tabindex="0"
+          role="button"
+          aria-label="Dấu chân mèo"
+          data-en-label="Cat paw print"
+        >
           <circle r="30" fill="transparent" />
           <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
           <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
@@ -330,7 +359,7 @@
           />
           <rect x="-6.500" y="-6" width="13" height="13" rx="5" fill="#d992a7" />
         </g>
-        <g id="calendar" class="hot" data-k="su" tabindex="0" role="button" aria-label="Su nè">
+        <g id="calendar" class="hot" data-k="su" tabindex="0" role="button" aria-label="Su nè" data-en-label="It's Su!">
           <g class="page">
             <path
               d="M764 247C770 232 784 224 800 221C816 224 830 232 836 247"
@@ -359,15 +388,15 @@
             </g>
             <rect x="738" y="244" width="124" height="130" rx="12" fill="#fffafb" />
             <path d="M738 280v-24a12 12 0 0 1 12-12h100a12 12 0 0 1 12 12v24z" fill="#aa5875" />
-            <text x="800" y="269" font-size="19" text-anchor="middle" fill="#fff6f8">Tháng 3</text>
+            <text data-en="March" x="800" y="269" font-size="19" text-anchor="middle" fill="#fff6f8">Tháng 3</text>
             <text x="800" y="344" font-size="54" text-anchor="middle" fill="#5f3a48">28</text>
             <path d="M842 368c-15-10-12-22-5-22 3 0 4 3 5 5 1-2 2-5 5-5 7 0 10 12-5 22z" fill="#df90a7" />
           </g>
-          <g class="tag" data-t="Su nè" data-x="800" data-y="162" data-w="96"></g>
+          <g class="tag" data-t="Su nè" data-en-t="It's Su!" data-en-w="104" data-x="800" data-y="162" data-w="96"></g>
         </g>
         <rect class="v" x="-2000" y="720" width="5440" height="800" style="fill: var(--desk)" />
         <rect class="v" x="-2000" y="720" width="5440" height="22" style="fill: var(--edge)" />
-        <g id="lamp" class="hot" tabindex="0" role="button" aria-label="Bật tắt đèn bàn">
+        <g id="lamp" class="hot" tabindex="0" role="button" aria-label="Bật tắt đèn bàn" data-en-label="Switch the lamp">
           <rect x="24" y="420" width="92" height="310" fill="transparent" />
           <ellipse cx="64" cy="731" rx="50" ry="6" fill="#a4506f" opacity=".16" />
           <g fill="none" stroke-linecap="round">
@@ -427,12 +456,20 @@
           </g>
         </g>
         <path id="beam" d="M96 512L146 476L440 720H100z" fill="url(#beamg)" filter="url(#soft)" />
-        <g id="books" class="hot" data-k="hoc" tabindex="0" role="button" aria-label="Học vấn">
+        <g id="books" class="hot" data-k="hoc" tabindex="0" role="button" aria-label="Học vấn" data-en-label="Education">
           <g id="bk"></g>
-          <g class="tag" data-t="Học vấn" data-x="232" data-y="402" data-w="126"></g>
+          <g class="tag" data-t="Học vấn" data-en-t="Education" data-en-w="140" data-x="232" data-y="402" data-w="126"></g>
         </g>
 
-        <g id="gavel" class="hot" data-k="toa" tabindex="0" role="button" aria-label="Phiên toà giả định">
+        <g
+          id="gavel"
+          class="hot"
+          data-k="toa"
+          tabindex="0"
+          role="button"
+          aria-label="Phiên toà giả định"
+          data-en-label="Moot court"
+        >
           <rect x="400" y="560" width="250" height="180" fill="transparent" />
           <g fill="none" stroke="#fffafb" stroke-width="5">
             <ellipse class="ring" cx="500" cy="690" rx="120" ry="34" />
@@ -496,9 +533,17 @@
               </g>
             </g>
           </g>
-          <g class="tag" data-t="Phiên toà giả định" data-x="500" data-y="492" data-w="220"></g>
+          <g
+            class="tag"
+            data-t="Phiên toà giả định"
+            data-en-t="Moot court"
+            data-en-w="156"
+            data-x="500"
+            data-y="492"
+            data-w="220"
+          ></g>
         </g>
-        <g id="laptop" class="hot" data-k="viet" tabindex="0" role="button" aria-label="Bài viết">
+        <g id="laptop" class="hot" data-k="viet" tabindex="0" role="button" aria-label="Bài viết" data-en-label="Writing">
           <ellipse cx="847" cy="729" rx="158" ry="5" fill="#a4506f" opacity=".16" />
           <rect x="716" y="520" width="262" height="188" rx="15" fill="url(#alu)" stroke="#cfc4cb" stroke-width="1.200" />
           <rect x="719" y="523" width="256" height="183" rx="12.500" fill="#54434d" />
@@ -549,9 +594,9 @@
           />
           <path d="M703 710H991" stroke="#fff" stroke-width="1.800" stroke-linecap="round" />
           <path d="M814 708H880C880 713 876 715 871 715H823C818 715 814 713 814 708z" fill="#c4b9c0" />
-          <g class="tag" data-t="Bài viết" data-x="847" data-y="454" data-w="120"></g>
+          <g class="tag" data-t="Bài viết" data-en-t="Writing" data-en-w="116" data-x="847" data-y="454" data-w="120"></g>
         </g>
-        <g id="cup" class="hot" data-k="thich" tabindex="0" role="button" aria-label="Sở thích">
+        <g id="cup" class="hot" data-k="thich" tabindex="0" role="button" aria-label="Sở thích" data-en-label="Hobbies">
           <rect x="1015" y="524" width="120" height="204" fill="transparent" />
           <g class="steam">
             <path d="M1060 604C1048 592 1070 582 1060 568C1052 556 1062 546 1060 538" />
@@ -632,7 +677,7 @@
             <path d="M-14 2H14C14 10-14 10-14 2z" fill="#eeb0c0" />
             <path d="M-8-6.500Q-4-9 2-8.500" stroke="#fff" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".8" />
           </g>
-          <g class="tag" data-t="Sở thích" data-x="1075" data-y="480" data-w="122"></g>
+          <g class="tag" data-t="Sở thích" data-en-t="Hobbies" data-en-w="122" data-x="1075" data-y="480" data-w="122"></g>
         </g>
         <g
           id="cat"
@@ -641,6 +686,7 @@
           tabindex="0"
           role="button"
           aria-label="Vuốt ve bé Khoai"
+          data-en-label="Pet Khoai"
         >
           <g class="leap">
             <ellipse cx="2" cy="85" rx="106" ry="9" fill="#b07488" opacity=".16" />
@@ -767,7 +813,14 @@
             </g>
           </g>
         </g>
-        <g class="print" transform="translate(950 742) rotate(-8)" tabindex="0" role="button" aria-label="Dấu chân mèo">
+        <g
+          class="print"
+          transform="translate(950 742) rotate(-8)"
+          tabindex="0"
+          role="button"
+          aria-label="Dấu chân mèo"
+          data-en-label="Cat paw print"
+        >
           <circle r="30" fill="transparent" />
           <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
           <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
@@ -775,7 +828,14 @@
           <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
           <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
         </g>
-        <g class="print" transform="translate(1374 838) rotate(20)" tabindex="0" role="button" aria-label="Dấu chân mèo">
+        <g
+          class="print"
+          transform="translate(1374 838) rotate(20)"
+          tabindex="0"
+          role="button"
+          aria-label="Dấu chân mèo"
+          data-en-label="Cat paw print"
+        >
           <circle r="30" fill="transparent" />
           <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
           <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
@@ -783,7 +843,7 @@
           <ellipse cx="4.500" cy="-7" rx="4" ry="6" />
           <ellipse cx="12" cy="0" rx="4" ry="5.5" transform="rotate(25 12 0)" />
         </g>
-        <g id="yarn" tabindex="0" role="button" aria-label="Ném cuộn len cho bé Khoai">
+        <g id="yarn" tabindex="0" role="button" aria-label="Ném cuộn len cho bé Khoai" data-en-label="Toss the yarn to Khoai">
           <path id="thread" fill="none" stroke="#aa5875" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
           <g id="ball">
             <circle r="38" fill="transparent" />
@@ -804,8 +864,8 @@
     </div>
     <!-- Nội dung từng mục: sửa chữ trực tiếp ở đây -->
     <div id="card" role="dialog" aria-modal="true">
-      <section class="panel idcard" data-panel="su" aria-label="Su nè">
-        <h2>Su nè</h2>
+      <section class="panel idcard" data-panel="su" aria-label="Su nè" data-en-label="It's Su!">
+        <h2 data-en="It's Su!">Su nè</h2>
         <div>
           <svg viewBox="0 0 276 276" aria-hidden="true">
             <rect width="276" height="276" fill="#fbdfe5" />
@@ -828,23 +888,23 @@
             <circle cx="186" cy="82" r="7" fill="#b04f72" />
           </svg>
           <dl>
-            <dt>Tên</dt>
+            <dt data-en="Name">Tên</dt>
             <dd>Nguyễn Thanh Cẩm Tiên</dd>
-            <dt>Biệt danh</dt>
+            <dt data-en="Nickname">Biệt danh</dt>
             <dd>Su</dd>
-            <dt>Sinh nhật</dt>
-            <dd>28/03</dd>
-            <dt>Trường</dt>
-            <dd>Đại học Cần Thơ, ngành luật</dd>
+            <dt data-en="Birthday">Sinh nhật</dt>
+            <dd data-en="March 28">28/03</dd>
+            <dt data-en="School">Trường</dt>
+            <dd data-en="Can Tho University, Law">Đại học Cần Thơ, ngành luật</dd>
           </dl>
         </div>
       </section>
 
-      <section class="panel book" data-panel="hoc" aria-label="Học vấn">
+      <section class="panel book" data-panel="hoc" aria-label="Học vấn" data-en-label="Education">
         <div class="page base">
-          <h3>Chứng chỉ</h3>
-          <p>Su đang cập nhật.</p>
-          <button class="print" type="button" aria-label="Dấu chân mèo">
+          <h3 data-en="Certificates">Chứng chỉ</h3>
+          <p data-en="Su is still adding this.">Su đang cập nhật.</p>
+          <button class="print" type="button" aria-label="Dấu chân mèo" data-en-label="Cat paw print">
             <svg viewBox="-20 -18 40 40">
               <path d="M0 3C-9 3-13 11-9 16-6 20-3 17 0 17S6 20 9 16C13 11 9 3 0 3z" />
               <ellipse cx="-12" cy="0" rx="4" ry="5.5" transform="rotate(-25 -12 0)" />
@@ -856,12 +916,12 @@
         </div>
         <div class="leaf">
           <div class="page front">
-            <h3>Đang học</h3>
-            <p>Sinh viên luật, Đại học Cần Thơ.</p>
+            <h3 data-en="Now studying">Đang học</h3>
+            <p data-en="Law student, Can Tho University.">Sinh viên luật, Đại học Cần Thơ.</p>
           </div>
           <div class="page back">
-            <h3>Học bổng</h3>
-            <p>Su đang cập nhật.</p>
+            <h3 data-en="Scholarships">Học bổng</h3>
+            <p data-en="Su is still adding this.">Su đang cập nhật.</p>
           </div>
         </div>
         <div class="leaf">
@@ -873,36 +933,38 @@
                 fill="#fff6e2"
               />
             </svg>
-            <h2>Học vấn</h2>
+            <h2 data-en="Education">Học vấn</h2>
             <p>Cẩm Tiên</p>
           </div>
           <div class="page back">
-            <h3>Chuyên ngành</h3>
-            <p>Su đang cập nhật.</p>
+            <h3 data-en="Major">Chuyên ngành</h3>
+            <p data-en="Su is still adding this.">Su đang cập nhật.</p>
           </div>
         </div>
       </section>
 
-      <section class="panel folder" data-panel="toa" aria-label="Phiên toà giả định">
-        <span class="tab">Hồ sơ của Su</span>
+      <section class="panel folder" data-panel="toa" aria-label="Phiên toà giả định" data-en-label="Moot court">
+        <span data-en="Su's file" class="tab">Hồ sơ của Su</span>
         <div class="sheet">
-          <h2>Phiên toà giả định</h2>
+          <h2 data-en="Moot court">Phiên toà giả định</h2>
           <dl>
-            <dt>Cuộc thi</dt>
-            <dd>Su đang cập nhật</dd>
-            <dt>Vai trò</dt>
-            <dd>Su đang cập nhật</dd>
-            <dt>Kết quả</dt>
-            <dd>Su đang cập nhật</dd>
+            <dt data-en="Contest">Cuộc thi</dt>
+            <dd data-en="Su is still adding this">Su đang cập nhật</dd>
+            <dt data-en="Role">Vai trò</dt>
+            <dd data-en="Su is still adding this">Su đang cập nhật</dd>
+            <dt data-en="Result">Kết quả</dt>
+            <dd data-en="Su is still adding this">Su đang cập nhật</dd>
           </dl>
-          <button class="stamp" type="button" aria-label="Đóng dấu lại">
+          <button class="stamp" type="button" aria-label="Đóng dấu lại" data-en-label="Stamp again">
             <svg viewBox="0 0 230 230" aria-hidden="true">
               <g fill="none" stroke="#aa5875">
                 <circle cx="115" cy="115" r="106" stroke-width="7" />
                 <circle cx="115" cy="115" r="70" stroke-width="3" />
               </g>
               <path id="ring" d="M32 115a83 83 0 1 1 166 0a83 83 0 1 1-166 0" fill="none" />
-              <text textLength="500"><textPath href="#ring">ĐÃ THỤ LÝ ♥ HỒ SƠ CỦA SU ♥</textPath></text>
+              <text textLength="500">
+                <textPath data-en="CASE ACCEPTED ♥ SU'S FILE ♥ " href="#ring">ĐÃ THỤ LÝ ♥ HỒ SƠ CỦA SU ♥</textPath>
+              </text>
               <path d="M115 156c-50-32-42-70-18-70 10 0 16 8 18 14 2-6 8-14 18-14 24 0 32 38-18 70z" fill="#aa5875" />
             </svg>
           </button>
@@ -910,15 +972,15 @@
         <div class="flap"></div>
       </section>
 
-      <section class="panel screen" data-panel="viet" aria-label="Bài viết">
-        <h2><span>Bài viết</span></h2>
-        <p><span>Bài nghiên cứu: Su đang cập nhật.</span></p>
-        <p><span>Bình luận án: Su đang cập nhật.</span></p>
-        <p><span>Tiểu luận: Su đang cập nhật.</span></p>
+      <section class="panel screen" data-panel="viet" aria-label="Bài viết" data-en-label="Writing">
+        <h2><span data-en="Writing">Bài viết</span></h2>
+        <p><span data-en="Research: Su is still adding this.">Bài nghiên cứu: Su đang cập nhật.</span></p>
+        <p><span data-en="Case notes: Su is still adding this.">Bình luận án: Su đang cập nhật.</span></p>
+        <p><span data-en="Essays: Su is still adding this.">Tiểu luận: Su đang cập nhật.</span></p>
       </section>
 
-      <section class="panel photos" data-panel="thich" aria-label="Sở thích">
-        <h2>Sở thích</h2>
+      <section class="panel photos" data-panel="thich" aria-label="Sở thích" data-en-label="Hobbies">
+        <h2 data-en="Hobbies">Sở thích</h2>
         <div>
           <figure>
             <svg viewBox="0 0 120 120">
@@ -927,7 +989,7 @@
               <path d="M24 42h62c2 38-10 58-31 58S22 80 24 42z" fill="#df90a7" />
               <ellipse cx="55" cy="42" rx="31" ry="7" fill="#935b6f" />
             </svg>
-            <figcaption>Trà</figcaption>
+            <figcaption data-en="Tea">Trà</figcaption>
           </figure>
           <figure>
             <svg viewBox="0 0 120 120">
@@ -953,7 +1015,7 @@
                 <path d="M-50 18h8l-4 5z" fill="#e58aa2" />
               </g>
             </svg>
-            <figcaption>Mèo</figcaption>
+            <figcaption data-en="Cats">Mèo</figcaption>
           </figure>
           <figure>
             <svg viewBox="0 0 120 120">
@@ -962,15 +1024,15 @@
               <rect x="28" y="56" width="70" height="20" rx="4" fill="#fbe0a8" />
               <rect x="24" y="34" width="72" height="20" rx="4" fill="#aa5875" />
             </svg>
-            <figcaption>Đọc sách</figcaption>
+            <figcaption data-en="Reading">Đọc sách</figcaption>
           </figure>
         </div>
       </section>
 
       <!-- Lời nhắn khi tìm đủ 5 dấu chân: đang là chữ tạm, Su viết lại nhé -->
-      <section class="panel letter" data-panel="thu" aria-label="Lời nhắn của Su">
-        <h2>Bạn tìm ra hết rồi!</h2>
-        <p>
+      <section class="panel letter" data-panel="thu" aria-label="Lời nhắn của Su" data-en-label="A note from Su">
+        <h2 data-en="You found them all!">Bạn tìm ra hết rồi!</h2>
+        <p data-en="Thank you for looking all around my room. Have a gentle day, and give the cat one more pat before you go.">
           Cảm ơn bạn đã chịu khó ngó nghiêng khắp phòng mình. Chúc bạn một ngày thật nhẹ nhàng, và nhớ vuốt mèo thêm cái nữa trước
           khi đi nhé.
         </p>
@@ -978,9 +1040,9 @@
       </section>
 
       <div class="bar">
-        <button id="prev" type="button">Trang trước</button>
-        <button id="next" type="button">Trang sau</button>
-        <button id="close" type="button">Đóng lại</button>
+        <button data-en="Back" id="prev" type="button">Trang trước</button>
+        <button data-en="Next page" id="next" type="button">Trang sau</button>
+        <button data-en="Close" id="close" type="button">Đóng lại</button>
       </div>
     </div>
     <div id="toast" role="status">
@@ -1058,6 +1120,7 @@
         />
       </svg>
     </div>
+    <script src="i18n.js"></script>
     <script src="main.js"></script>
     <script src="panels.js"></script>
     <script src="yarn.js"></script>

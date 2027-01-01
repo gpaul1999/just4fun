@@ -62,7 +62,6 @@
     transform: none;
   }
 }
-header p,
 nav {
   transition: opacity 0.6s;
 }
@@ -70,6 +69,11 @@ nav {
 .intro nav {
   opacity: 0;
   transition: none;
+}
+.intro #lang {
+  opacity: 0;
+  scale: 0.5;
+  pointer-events: none;
 }
 .intro.named header p,
 .intro.named nav {
@@ -165,6 +169,93 @@ nav {
   to {
     opacity: 0;
   }
+}
+
+/* ---------- Ô chọn ngôn ngữ nổi bên phải ---------- */
+#lang {
+  position: absolute;
+  z-index: 2;
+  right: calc(50vw - var(--w) / 2 + var(--w) * 0.088);
+  bottom: calc(var(--w) * 0.03);
+  display: flex;
+  gap: 2px;
+  padding: 7px;
+  border-radius: 99px;
+  background: #fffcfc;
+  box-shadow:
+    0 2px 4px rgba(150, 90, 112, 0.1),
+    0 18px 34px -10px rgba(150, 90, 112, 0.5),
+    inset 0 0 0 1.5px #fbe3e9;
+  animation: float 4.5s ease-in-out infinite;
+  transition:
+    opacity 0.5s,
+    scale 0.6s var(--ease);
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+#lang:hover {
+  animation-play-state: paused;
+}
+#lang button {
+  position: relative;
+  min-height: 46px;
+  padding: 0 1.3rem;
+  border: 0;
+  border-radius: 99px;
+  font:
+    600 1.1rem 'Be Vietnam Pro',
+    sans-serif;
+  color: #8a6573;
+  background: none;
+  white-space: nowrap;
+  transition:
+    color 0.3s,
+    scale 0.3s var(--ease);
+}
+#lang button[aria-pressed='true'] {
+  color: #5f3a48;
+}
+#lang button:hover {
+  color: #5f3a48;
+}
+#lang button:active {
+  scale: 0.93;
+}
+.thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 99px;
+  background: linear-gradient(#f9c8d4, #f3b0c1);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6);
+  transition:
+    transform 0.55s var(--ease),
+    width 0.4s,
+    height 0.4s;
+}
+.thumb svg {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 7px);
+  width: 58px;
+  margin-left: -29px;
+  filter: drop-shadow(0 0 1.5px rgba(170, 88, 117, 0.5));
+}
+.thumb .fur {
+  fill: #f9c8d4;
+}
+.thumb .in {
+  fill: #fff0f3;
+}
+header > *,
+.tag text {
+  transition: opacity 0.18s;
+}
+.swapping :is(header > *, .tag text) {
+  opacity: 0;
 }
 
 /* ---------- Cuộn len, dấu chân ---------- */
@@ -738,6 +829,36 @@ figure:hover {
   .bar button {
     padding: 0 1rem;
     font-size: 0.95rem;
+  }
+}
+/* Điện thoại: hai lời chào xếp dọc ở góc trên bên phải */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  #lang {
+    right: 0.75rem;
+    top: 1.5rem;
+    bottom: auto;
+    flex-direction: column;
+    padding: 5px;
+    border-radius: 26px;
+  }
+  #lang button {
+    min-height: 36px;
+    padding: 0 0.7rem;
+    font-size: 0.9rem;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  #lang {
+    top: 0.75rem;
+    padding: 4px;
+  }
+  #lang button {
+    min-height: 32px;
+  }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  #lang {
+    right: 0.4rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
