@@ -9,3 +9,4 @@
 - 2027-01-01: `portfolio-luat/`: Khoai đeo bảng tên và tự xưng tên, vẽ lại tách trà, chồng sách và cuốn sách Học vấn, hạ tone hồng thêm một nấc.
 - 2027-01-01: `portfolio-luat/`: vẽ lại đèn bàn (chụp xếp nếp, dây kéo trái tim), laptop thành MacBook, thẻ Bài viết kiểu cửa sổ macOS.
 - 2027-01-01: `portfolio-luat/`: thêm ô nổi chọn ngôn ngữ "Xin chào! / Hi!" và bản tiếng Anh cho toàn trang, nhớ lựa chọn lần trước.
+- 2027-01-01: `portfolio-luat/`: rê chuột vào cuốn sách luật nào thì chỉ cuốn đó được rút lên.

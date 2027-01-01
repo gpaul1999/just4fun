@@ -233,23 +233,14 @@ nav svg {
 .hot:focus-visible .tag {
   transform: translateY(-7px);
 }
-#books .b {
-  transition: transform 0.4s var(--ease);
+/* Rê vào cuốn nào thì chỉ cuốn đó được rút lên. .b đứng yên làm vùng nhận chuột nên sách không bị giật */
+#books .pull {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.45s var(--ease);
 }
-#books:hover .b:nth-child(1) {
-  transform: translateY(-10px) rotate(-1deg);
-}
-#books:hover .b:nth-child(2) {
-  transform: translateY(-26px);
-  transition-delay: 0.05s;
-}
-#books:hover .b:nth-child(3) {
-  transform: translateY(-12px);
-  transition-delay: 0.1s;
-}
-#books:hover .b:nth-child(4) {
-  transform: translateY(-20px);
-  transition-delay: 0.15s;
+#books .b:hover .pull {
+  transform: translateY(-28px) rotate(-3deg);
 }
 #hammer {
   transform-origin: 210px 0;

@@ -91,12 +91,15 @@ function drawBooks() {
     const band = (y) => `M${x + 1} ${y}Q${middle} ${y + 4} ${x + width - 1} ${y}`;
     return `
   <g class="b">
+    <rect x="${x}" y="${top}" width="${width}" height="${height}" fill="transparent"/>
+    <g class="pull">
     <path d="${body}" fill="${fill}"/>
     <path d="${band(top + 15)}M${x + 1} ${top + 21}Q${middle} ${top + 25} ${x + width - 1} ${top + 21}${band(708)}${band(702)}" fill="none" stroke="${trim}" stroke-width="2.400"/>
     <g transform="translate(${middle} ${top + 46})" fill="${trim}" stroke="${trim}" stroke-width="0">${ORNAMENTS[ornament]}</g>
     <rect x="${middle - 16}" y="${top + 68}" width="32" height="${height - 94}" rx="9" fill="#fffaf5" stroke="${trim}" stroke-width="1.600"/>
     <text transform="translate(${middle + 7} ${(top + 68 + 694) / 2}) rotate(-90)" text-anchor="middle" fill="#5f3a48" font-size="${L(height < 215 ? 20 : 21, title[1].length > 8 ? 17 : 21)}">${L(...title)}</text>
     <path d="${body}" fill="url(#spine)" pointer-events="none"/>
+    </g>
   </g>`;
   }).join('');
 }
